@@ -17,7 +17,7 @@
   <link rel="icon" href="assets/favicon.png" type="image/png">
   <link rel="preload" href="assets/folio-zh-display.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/instrument-serif-italic.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="style.css?v=20261203.10">
+  <link rel="stylesheet" href="style.css?v=20261203.11">
   <script src="navigation.js?v=20261203.7" defer></script>
   <script src="site.js?v=20261203.9" defer></script>
 </head>
@@ -104,6 +104,15 @@
           </div>
         </article>
         <div class="project-grid">
+          <article id="opennna">
+            <a class="project" href="https://github.com/xddcore/OpenNNA">
+              <div class="project-image architecture-image"><img src="assets/opennna-architecture.webp" alt="初代 OpenNNA 的结构图：AXI 总线连接多组并行计算单元，每组各有数据和控制寄存器。" width="1100" height="481" loading="lazy"></div>
+              <p class="project-meta"><span>初代 · FPGA</span><span>2021</span></p>
+              <h3 lang="en">OpenNNA 1.0 <span aria-hidden="true">↗</span></h3>
+              <p class="project-desc">本科毕设时，我用高层次综合把 C/C++ 算子做成可按 FPGA 资源裁剪的加速器，在 Zynq-7020 上验证了手写数字识别。</p>
+            </a>
+            <div class="source-links"><a href="#opennna-paper">读研究论文 <span aria-hidden="true">↓</span></a><a href="https://www.bilibili.com/video/BV1hU4y1F7qV/">看识别演示 <span aria-hidden="true">↗</span></a></div>
+          </article>
           <article><a class="project" href="https://github.com/xddcore/OpenNNA2.0">
             <div class="project-image"><img src="assets/opennna.webp" alt="OpenNNA 2.0 的 MNIST 示例输入，28 × 28 个像素组成的手写数字 5" width="1000" height="600" loading="lazy"></div>
             <p class="project-meta"><span>机器学习 · C99</span><span>2022</span></p>
@@ -201,7 +210,7 @@
             </ol>
           </div>
         </div>
-        <article class="research-note" aria-labelledby="paper-title">
+        <article class="research-note" id="opennna-paper" aria-labelledby="paper-title">
           <div>
             <p class="history-title">本科研究 · <time datetime="2022">2022</time></p>
             <h3 id="paper-title" lang="en">An FPGA Resource Adaptable General Neural Network Accelerator</h3>

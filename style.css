@@ -229,6 +229,14 @@ h2 { font: 550 clamp(29px, 3.1vw, 47px)/1.28 var(--serif); letter-spacing: -.045
 .project:hover h3 { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .15em; }
 .project-desc, .product-notes dd, .research-note p, .story-text p, .contact p, .award-list p { color: var(--muted); font-size: 15px; line-height: 1.85; }
 .project h3 + .project-desc { max-width: 28em; margin-top: 5px; font-size: 14px; line-height: 1.7; }
+.architecture-image { background: white; }
+.architecture-image img { object-fit: contain; padding: 5%; }
+@media (min-width: 641px) {
+  .project-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: clamp(16px, 2.5vw, 40px); }
+  .project { display: block; }
+  .project .project-image { aspect-ratio: 2.15; margin-bottom: 14px; }
+  .project .project-meta { margin-bottom: 5px; }
+}
 .pinecone-project { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr); align-items: center; gap: clamp(24px, 5vw, 70px); border-top: 1px solid var(--line); margin-top: clamp(24px, 3.5vw, 52px); padding-top: clamp(24px, 3.5vw, 52px); }
 .pinecone-film img { width: 100%; height: auto; }
 .pinecone-film > span { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; color: var(--muted); font-size: 13px; }
