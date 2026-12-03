@@ -1,25 +1,3 @@
-const header = document.querySelector(".masthead");
-const menuToggle = document.querySelector(".menu-toggle");
-const navigation = document.getElementById("main-nav");
-
-menuToggle.hidden = false;
-header.classList.add("menu-ready");
-function closeMenu() {
-  menuToggle.setAttribute("aria-expanded", "false");
-}
-menuToggle.addEventListener("click", () => {
-  const open = menuToggle.getAttribute("aria-expanded") === "true";
-  menuToggle.setAttribute("aria-expanded", String(!open));
-});
-navigation.addEventListener("click", closeMenu);
-document.addEventListener("keydown", event => {
-  if (event.key === "Escape" && menuToggle.getAttribute("aria-expanded") === "true") {
-    closeMenu();
-    menuToggle.focus();
-  }
-});
-matchMedia("(max-width: 640px)").addEventListener("change", closeMenu);
-
 const filters = document.querySelector(".award-filters");
 const awards = [...document.querySelectorAll(".award-list li")];
 const awardStatus = document.getElementById("award-status");
