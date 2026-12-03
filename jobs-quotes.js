@@ -108,7 +108,8 @@ import { sources } from "./jobs-sources.js?v=2";
   });
 
   // A completed tap dismisses the quote. Starting a swipe or selecting its text does not.
-  document.addEventListener("click", event => {
+  // WebKit delivers taps on plain text and images to a body click listener.
+  document.body.addEventListener("click", event => {
     if (!portraitQuote.hidden && !portraitButton.contains(event.target) &&
         !portraitQuote.contains(event.target)) closePortraitQuote();
   });

@@ -28,6 +28,7 @@ function restoreCatalog() {
 const searchText = new Map(rows.map(row => [row, normalize([
   row.querySelector(".video-title").textContent,
   row.querySelector("time").dateTime,
+  row.querySelector("time").textContent,
   row.dataset.keywords || "",
   topicNames.get(row.dataset.topic)
 ].join(" "))]));

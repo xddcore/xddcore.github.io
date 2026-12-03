@@ -377,6 +377,9 @@ h2 { font: 550 clamp(29px, 3.1vw, 47px)/1.28 var(--serif); letter-spacing: -.045
   .brand { gap: 3px; font-size: 25px; }
   .page-nav { gap: 4px; }
 }
+@media (max-width: 319px) {
+  .brand { justify-content: center; min-width: 44px; font-size: 0; }
+}
 @media (prefers-reduced-motion: no-preference) {
   .page-nav a::after { transition: transform .18s ease; }
 }

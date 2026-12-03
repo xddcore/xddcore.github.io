@@ -66,6 +66,25 @@ for (const button of viewSwitch.querySelectorAll("button")) {
   });
 }
 
+let latestCopyRequest = 0;
+let selectedContact;
+
+function clearSelectionHint() {
+  if (!selectedContact) return;
+  selectedContact.status.classList.add("sr-only");
+  selectedContact.status.textContent = "";
+  selectedContact = null;
+}
+
+document.addEventListener("selectionchange", () => {
+  if (!selectedContact) return;
+  const { value } = selectedContact;
+  const selection = window.getSelection();
+  if (selection && value.contains(selection.anchorNode) && value.contains(selection.focusNode) &&
+      selection.toString() === value.textContent) return;
+  clearSelectionHint();
+});
+
 for (const button of document.querySelectorAll(".contact-row [data-copy]")) {
   const value = document.getElementById(button.dataset.copy);
   const status = document.getElementById(button.getAttribute("aria-describedby"));
@@ -75,24 +94,28 @@ for (const button of document.querySelectorAll(".contact-row [data-copy]")) {
   button.hidden = false;
 
   button.addEventListener("click", async () => {
+    const request = ++latestCopyRequest;
+    clearSelectionHint();
     clearTimeout(reset);
+    button.textContent = label;
+    status.textContent = "";
     try {
       await navigator.clipboard.writeText(value.textContent);
-      status.classList.add("sr-only");
+      if (request !== latestCopyRequest) return;
       status.textContent = field + "已复制";
       button.textContent = "已复制";
-      clearTimeout(reset);
       reset = setTimeout(() => {
         button.textContent = label;
         status.textContent = "";
       }, 2200);
     } catch {
+      if (request !== latestCopyRequest) return;
       const range = document.createRange();
       range.selectNodeContents(value);
       const selection = window.getSelection();
       selection.removeAllRanges();
       selection.addRange(range);
-      button.textContent = label;
+      selectedContact = { status, value };
       status.classList.remove("sr-only");
       status.textContent = field + "已选中，可用系统的复制功能保存。";
     }

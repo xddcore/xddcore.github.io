@@ -7,20 +7,26 @@ function closeMenu() {
   chapterMenu.open = false;
 }
 
-chapterMenu.addEventListener("toggle", () => {
+function updateCurrentChapter() {
   if (!chapterMenu.open) return;
   const readingLine = chapterHeader.getBoundingClientRect().bottom + 32;
   let current;
   for (const link of chapters) {
-    link.removeAttribute("aria-current");
     const section = document.getElementById(link.hash.slice(1));
     if (section && section.getBoundingClientRect().top <= readingLine) current = link;
   }
   if (window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 1) {
     current = chapters.at(-1);
   }
+  const previous = chapters.find(link => link.hasAttribute("aria-current"));
+  if (previous === current) return;
+  previous?.removeAttribute("aria-current");
   current?.setAttribute("aria-current", "location");
-});
+}
+
+chapterMenu.addEventListener("toggle", updateCurrentChapter);
+window.addEventListener("scroll", updateCurrentChapter, { passive: true });
+window.addEventListener("resize", updateCurrentChapter);
 
 chapterMenu.querySelector("nav").addEventListener("click", event => {
   const link = event.target.closest("a");
