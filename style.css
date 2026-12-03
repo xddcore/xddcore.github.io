@@ -275,14 +275,16 @@ h2 { font: 550 clamp(29px, 3.1vw, 47px)/1.28 var(--serif); letter-spacing: -.045
 .contact-inner { display: grid; grid-template-columns: minmax(0,1.15fr) minmax(0,.85fr); align-items: start; gap: 9%; padding-block: clamp(48px, 6vw, 86px); }
 .contact h2 { max-width: 10em; }
 .contact p { color: #d4d4ca; max-width: 31em; margin-top: 14px; font-size: 14px; }
-.contact-links > a, .qq { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; border-bottom: 1px solid #595b54; padding: 9px 0; }
-.contact-links > a { font: 400 clamp(24px, 2.4vw, 36px)/1.05 var(--serif); }
-.contact-links > a span { font: 15px var(--sans); }
-.contact-links > a:hover, .qq button:hover { color: #ffd4b4; }
+.contact-links > a, .contact-row { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; border-bottom: 1px solid #595b54; padding: 9px 0; }
+.contact-links a { font: 400 clamp(24px, 2.4vw, 36px)/1.05 var(--serif); }
+.contact-links a [aria-hidden] { font: 15px var(--sans); }
+.email-row { align-items: center; }
+.email-row a { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; }
+.contact-links a:hover, .contact-row button:hover { color: #ffd4b4; }
 .contact :focus-visible { outline-color: #ffd4b4; }
 .qq { font-size: 13px; }
 .qq b { font: 14px var(--mono); }
-.qq button { min-width: 54px; min-height: 44px; border: 0; text-decoration: underline; text-underline-offset: 4px; padding: 3px 0; background: transparent; font-size: 12px; }
+.contact-row button { flex: none; min-width: 54px; min-height: 44px; border: 0; text-decoration: underline; text-underline-offset: 4px; padding: 3px 0; background: transparent; font-size: 12px; }
 .footer { min-height: 62px; display: flex; align-items: center; justify-content: space-between; gap: 10px; }
 .footer .signature { color: var(--ink); font: italic 400 23px/1.1 var(--serif); }
 .footer a { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; }

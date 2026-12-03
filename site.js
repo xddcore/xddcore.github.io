@@ -66,30 +66,35 @@ for (const button of viewSwitch.querySelectorAll("button")) {
   });
 }
 
-const copyButton = document.getElementById("copy-qq");
-const qqNumber = document.getElementById("qq-number");
-const status = document.getElementById("copy-status");
-copyButton.hidden = false;
-let reset;
-copyButton.addEventListener("click", async () => {
-  clearTimeout(reset);
-  try {
-    await navigator.clipboard.writeText(qqNumber.textContent);
-    status.classList.add("sr-only");
-    copyButton.textContent = "已复制";
-    status.textContent = "QQ 群号已复制";
-    reset = setTimeout(() => {
-      copyButton.textContent = "复制群号";
-      status.textContent = "";
-    }, 2200);
-  } catch {
-    const range = document.createRange();
-    range.selectNodeContents(qqNumber);
-    const selection = window.getSelection();
-    selection.removeAllRanges();
-    selection.addRange(range);
-    copyButton.textContent = "复制群号";
-    status.classList.remove("sr-only");
-    status.textContent = "群号已选中，可用系统的复制功能保存。";
-  }
-});
+for (const button of document.querySelectorAll(".contact-row [data-copy]")) {
+  const value = document.getElementById(button.dataset.copy);
+  const status = document.getElementById(button.getAttribute("aria-describedby"));
+  const label = button.textContent;
+  const field = value.id === "qq-number" ? "群号" : "邮箱";
+  let reset;
+  button.hidden = false;
+
+  button.addEventListener("click", async () => {
+    clearTimeout(reset);
+    try {
+      await navigator.clipboard.writeText(value.textContent);
+      status.classList.add("sr-only");
+      status.textContent = field + "已复制";
+      button.textContent = "已复制";
+      clearTimeout(reset);
+      reset = setTimeout(() => {
+        button.textContent = label;
+        status.textContent = "";
+      }, 2200);
+    } catch {
+      const range = document.createRange();
+      range.selectNodeContents(value);
+      const selection = window.getSelection();
+      selection.removeAllRanges();
+      selection.addRange(range);
+      button.textContent = label;
+      status.classList.remove("sr-only");
+      status.textContent = field + "已选中，可用系统的复制功能保存。";
+    }
+  });
+}
