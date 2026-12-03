@@ -31,7 +31,7 @@
   document.body.append(viewer);
 
   const stage = viewer.querySelector(".viewer-stage");
-  let image = stage.querySelector("img");
+  const image = stage.querySelector("img");
   const recovery = viewer.querySelector(".viewer-recovery");
   const status = recovery.querySelector('[role="status"]');
   const retry = recovery.querySelector("button");
@@ -57,8 +57,9 @@
     original.alt = image.alt;
     original.onload = () => {
       if (pendingImage !== original || !viewer.open) return;
-      image.replaceWith(original);
-      image = original;
+      // Keep the touch target attached while the preview upgrades mid-swipe.
+      image.src = original.src;
+      image.hidden = false;
       clearRecovery();
     };
     original.onerror = () => {
