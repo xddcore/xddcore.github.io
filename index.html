@@ -17,9 +17,9 @@
   <link rel="icon" href="assets/favicon.png" type="image/png">
   <link rel="preload" href="assets/folio-zh-display.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/instrument-serif-italic.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="style.css?v=20261203.11">
-  <link rel="stylesheet" href="jobs-quotes.css?v=2">
-  <script type="module" src="jobs-quotes.js?v=2"></script>
+  <link rel="stylesheet" href="style.css?v=20261203.12">
+  <link rel="stylesheet" href="jobs-quotes.css?v=3">
+  <script type="module" src="jobs-quotes.js?v=3"></script>
   <script src="navigation.js?v=20261203.7" defer></script>
   <script src="site.js?v=20261203.9" defer></script>
 </head>
@@ -58,7 +58,17 @@
       <div class="container portrait-inner">
         <header class="portrait-name">
           <p class="portrait-role">全栈工程师<span aria-hidden="true"> / </span>创业者</p>
-          <h1 id="name">董程森 <span lang="en">Chengsen Dong</span></h1>
+          <h1 id="name" aria-labelledby="name-zh name-en"><span id="name-zh">董程森</span></h1>
+          <div class="portrait-signature">
+            <span id="name-en" lang="en">Chengsen Dong</span>
+            <button type="button" id="portrait-quote-toggle" aria-label="读一句乔布斯语录" aria-controls="portrait-quote" aria-expanded="false" hidden>”</button>
+          </div>
+          <div class="portrait-annotation" aria-live="polite" aria-atomic="true">
+            <div id="portrait-quote" hidden>
+              <p class="portrait-quote-text"></p>
+              <p class="portrait-quote-source"><i lang="en">Steve Jobs</i><span class="portrait-quote-year"></span></p>
+            </div>
+          </div>
         </header>
         <div class="portrait-intro">
           <p>初二时，我买了第一块 51 单片机。后来自己画板、写固件，做成了一台掌上 Linux 电脑。</p>

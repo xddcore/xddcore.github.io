@@ -109,8 +109,9 @@ h1 { font-family: var(--serif); }
   font: 500 clamp(88px, 8.1vw, 142px)/1.05 var(--serif);
   letter-spacing: -.055em;
 }
-.portrait-name h1 span {
-  display: block;
+.portrait-signature {
+  position: relative;
+  width: fit-content;
   margin: .06em 0 0 .12em;
   font: italic 400 clamp(43px, 4.3vw, 76px)/1 var(--serif);
   letter-spacing: -.025em;
@@ -144,7 +145,7 @@ h1 { font-family: var(--serif); }
 @media (min-width: 701px) and (max-width: 900px) {
   .portrait-inner { min-height: 490px; }
   .portrait-name h1 { font-size: 83px; }
-  .portrait-name h1 span { font-size: 44px; }
+  .portrait-signature { font-size: 44px; }
   .portrait-intro { width: 45%; }
 }
 @media (max-width: 700px) {
@@ -165,7 +166,7 @@ h1 { font-family: var(--serif); }
   .portrait-name { width: 100%; color: #102a3c; }
   .portrait-role { font-size: 12px; }
   .portrait-name h1 { margin-top: .12em; font-size: clamp(59px, 15.5vw, 88px); }
-  .portrait-name h1 span { margin: .02em 0 0 .1em; font-size: clamp(30px, 7.8vw, 45px); }
+  .portrait-signature { margin: .02em 0 0 .1em; font-size: clamp(30px, 7.8vw, 45px); }
   .portrait-intro { width: 100%; margin: 0; }
   .portrait-intro p { max-width: 27em; font-size: 14px; line-height: 1.75; }
   .portrait-links { margin-top: 8px; gap: 20px; }

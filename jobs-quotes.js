@@ -5,12 +5,17 @@ import { sources } from "./jobs-sources.js?v=2";
   const note = document.getElementById("jobs-note");
   const quoteText = note.querySelector(".jobs-note-quote");
   const quoteYear = note.querySelector(".jobs-note-year");
+  const portraitButton = document.getElementById("portrait-quote-toggle");
+  const portraitQuote = document.getElementById("portrait-quote");
+  const portraitText = portraitQuote.querySelector(".portrait-quote-text");
+  const portraitYear = portraitQuote.querySelector(".portrait-quote-year");
   const quotes = sources.flatMap(({ year, notes }) =>
     notes.map(([section, text]) => ({ section, text, year }))
   );
   let remaining = [];
 
   const finePointer = matchMedia("(any-hover: hover) and (any-pointer: fine)");
+  const coarsePointer = matchMedia("(any-pointer: coarse)");
   const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
   const storageKey = "xddcore.jobs-notes";
   const controls = 'a, button, input, select, textarea, label, summary, [contenteditable="true"], [role="button"]';
@@ -55,8 +60,65 @@ import { sources } from "./jobs-sources.js?v=2";
   reducedMotion.addEventListener("change", updatePreference);
   updatePreference();
 
+  function chooseQuote(section) {
+    if (!remaining.length) remaining = [...quotes];
+    const candidates = remaining.filter(quote => quote !== lastQuote);
+    const themed = section !== lastSection && section
+      ? candidates.filter(quote => quote.section === section) : [];
+    const pool = themed.length ? themed : candidates;
+    return pool[Math.floor(Math.random() * pool.length)];
+  }
+
+  function markRead(quote, section) {
+    remaining.splice(remaining.indexOf(quote), 1);
+    lastQuote = quote;
+    lastSection = section;
+  }
+
+  function closePortraitQuote() {
+    portraitQuote.hidden = true;
+    portraitButton.setAttribute("aria-expanded", "false");
+    portraitButton.setAttribute("aria-label", "读一句乔布斯语录");
+    note.hidden = false;
+  }
+
+  function updateTouchControl() {
+    const hasTouch = coarsePointer.matches || navigator.maxTouchPoints > 0;
+    portraitButton.hidden = !hasTouch;
+    portraitButton.closest(".portrait-name").toggleAttribute("data-touch-quotes", hasTouch);
+    if (!hasTouch) closePortraitQuote();
+  }
+  coarsePointer.addEventListener("change", updateTouchControl);
+  updateTouchControl();
+
+  portraitButton.addEventListener("click", () => {
+    cancel();
+    note.hidden = true;
+    const quote = chooseQuote("story");
+    portraitText.textContent = quote.text;
+    portraitYear.textContent = quote.year;
+    portraitQuote.hidden = false;
+    portraitButton.setAttribute("aria-expanded", "true");
+    portraitButton.setAttribute("aria-label", "读下一句乔布斯语录");
+    if (!reducedMotion.matches) {
+      portraitQuote.getAnimations().forEach(animation => animation.cancel());
+      portraitQuote.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 180, easing: "ease-out" });
+    }
+    markRead(quote, "story");
+  });
+
+  // A completed tap dismisses the quote. Starting a swipe or selecting its text does not.
+  document.addEventListener("click", event => {
+    if (!portraitQuote.hidden && !portraitButton.contains(event.target) &&
+        !portraitQuote.contains(event.target)) closePortraitQuote();
+  });
+  document.addEventListener("keydown", event => {
+    if (event.key === "Escape" && !portraitQuote.hidden) closePortraitQuote();
+  });
+  window.addEventListener("pagehide", closePortraitQuote);
+
   function skip(target) {
-    return !target || document.hidden || menu.open || !window.getSelection()?.isCollapsed ||
+    return !target || document.hidden || !portraitQuote.hidden || menu.open || !window.getSelection()?.isCollapsed ||
       target.closest(controls + ", .masthead, dialog[open]");
   }
 
@@ -81,7 +143,7 @@ import { sources } from "./jobs-sources.js?v=2";
     const cover = target.closest(".portrait-cover");
     if (cover) {
       const range = document.createRange();
-      for (const text of cover.querySelectorAll("h1, .portrait-role, .portrait-intro p")) {
+      for (const text of cover.querySelectorAll("h1, #name-en, .portrait-role, .portrait-intro p")) {
         const lines = document.createTreeWalker(text, NodeFilter.SHOW_TEXT);
         while (lines.nextNode()) {
           range.selectNodeContents(lines.currentNode);
@@ -128,19 +190,12 @@ import { sources } from "./jobs-sources.js?v=2";
     const target = document.elementFromPoint(x, y);
     if (skip(target)) return;
     const section = target.closest("section[id]")?.id;
-    if (!remaining.length) remaining = [...quotes];
-    const candidates = remaining.filter(quote => quote !== lastQuote);
-    const themed = section !== lastSection && section
-      ? candidates.filter(quote => quote.section === section) : [];
-    const pool = themed.length ? themed : candidates;
-    const quote = pool[Math.floor(Math.random() * pool.length)];
+    const quote = chooseQuote(section);
     quoteText.textContent = quote.text;
     quoteYear.textContent = quote.year;
     note.toggleAttribute("data-dark", Boolean(target.closest(".portrait-cover, .contact")));
     if (!place(x, y, target)) return;
-    remaining.splice(remaining.indexOf(quote), 1);
-    lastQuote = quote;
-    lastSection = section;
+    markRead(quote, section);
     note.setAttribute("data-visible", "");
     // One note per pause. A stationary pointer never starts a slideshow.
     hideTimer = setTimeout(dismiss, 5100);
