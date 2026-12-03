@@ -93,10 +93,15 @@ h2 { font-size: clamp(25px, 2.4vw, 36px); font-weight: 650; line-height: 1.25; l
 .product-notes > div { padding: 14px 0; border-top: 1px solid var(--line); }
 .product-notes dt { font-size: 16px; font-weight: 600; }
 .product-notes dd { margin: 4px 0 0; font-size: 14px; line-height: 1.8; color: var(--muted); }
+.research-note { margin-top: 12px; border-top: 1px solid var(--line); padding-top: 17px; }
+.research-note p { color: var(--muted); font-size: 14px; line-height: 1.8; }
+.source-links { display: flex; flex-wrap: wrap; gap: 6px 18px; margin-top: 10px; }
+.source-links a { padding-block: 3px; text-decoration: underline; text-underline-offset: 4px; font-size: 13px; font-weight: 550; }
+.source-links a:hover { color: var(--accent); }
 .story { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(28px, 5.5vw, 78px); align-items: start; }
 .story h2 { max-width: 10em; margin-top: 16px; font-family: "Songti SC", "Noto Serif CJK SC", SimSun, serif; font-weight: 500; line-height: 1.45; letter-spacing: 0; }
 .story-text p { color: var(--muted); font-size: 15px; line-height: 1.9; margin-bottom: 12px; }
-.story-text .text-link { margin-top: 3px; }
+.story-text .source-links + p { margin-top: 16px; }
 .contact { background: #23392f; color: #f8f7ed; }
 .contact-inner { display: grid; grid-template-columns: 1fr minmax(265px, .72fr); gap: 60px; padding-block: 48px; }
 .contact h2 { font-size: clamp(26px, 2.5vw, 36px); }
