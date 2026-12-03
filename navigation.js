@@ -12,10 +12,11 @@ menuToggle.addEventListener("click", () => {
   menuToggle.setAttribute("aria-expanded", String(!open));
 });
 navigation.addEventListener("click", closeMenu);
+document.querySelector(".page-nav").addEventListener("click", closeMenu);
 document.addEventListener("keydown", event => {
   if (event.key === "Escape" && menuToggle.getAttribute("aria-expanded") === "true") {
     closeMenu();
     menuToggle.focus();
   }
 });
-matchMedia("(max-width: 640px)").addEventListener("change", closeMenu);
+matchMedia("(max-width: 900px)").addEventListener("change", closeMenu);

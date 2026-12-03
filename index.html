@@ -25,12 +25,17 @@
   <header class="masthead">
     <div class="container header-inner">
       <a class="brand" href="#top" aria-label="xddcore，返回页首"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>xddcore</a>
-      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-nav" hidden>菜单 <span aria-hidden="true">☰</span></button>
-      <nav id="main-nav" aria-label="主导航">
-        <a href="#projects">作品</a>
+      <nav class="page-nav" aria-label="站点导航">
+        <a href="#top" aria-current="page">个人主页</a>
         <a href="./videos/">视频索引</a>
+      </nav>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-nav" hidden>菜单 <span aria-hidden="true">☰</span></button>
+      <nav id="main-nav" aria-label="主页章节">
+        <a href="#now">近况</a>
+        <a href="#projects">作品</a>
         <a href="#honors">荣誉</a>
         <a href="#experience">经历</a>
+        <a href="#interests">爱好</a>
         <a href="#contact">联系</a>
         <a class="github-link" href="https://github.com/xddcore">GitHub <span aria-hidden="true">↗</span></a>
       </nav>
@@ -53,6 +58,13 @@
         </div>
       </section>
     <div class="container">
+      <section class="personal-note current-note" id="now" aria-labelledby="now-heading">
+        <div>
+          <h2 id="now-heading">最近在做什么</h2>
+          <time datetime="2026-12">2026 年 12 月</time>
+        </div>
+        <p>我正在带领一支几十人的团队再次创业。我们的目标是实现通用人工智能（AGI）。</p>
+      </section>
       <section class="projects section" id="projects" aria-labelledby="project-heading">
         <div class="section-head">
           <h2 id="project-heading">开源作品</h2>
@@ -70,7 +82,10 @@
           </div>
           <div class="exhibit-caption">
             <div><p class="project-meta">嵌入式 Linux <span>2023</span></p><h3 lang="en">Zero Linux Board</h3></div>
-            <div><p class="project-desc">一台能握在手里的 Linux 小电脑。49 × 49 mm 的核心板上放着全志 F1C200S 和 RP2040，我给它加上了屏幕和透明外壳。</p><a class="text-link" href="https://github.com/xddcore/Zero_Linux_Board">电路、固件与制作记录 <span aria-hidden="true">↗</span></a></div>
+            <div>
+              <p class="project-desc">一台能握在手里的 Linux 小电脑。49 × 49 mm 的核心板上放着全志 F1C200S 和 RP2040，我给它加上了屏幕和透明外壳。</p>
+              <div class="source-links"><a href="https://github.com/xddcore/Zero_Linux_Board">电路、固件与制作记录 <span aria-hidden="true">↗</span></a><a href="./videos/?q=Zero%20Linux%20Board#year-2023">浏览制作视频 <span aria-hidden="true">→</span></a></div>
+            </div>
           </div>
         </article>
         <div class="project-grid">
@@ -124,7 +139,7 @@
               <div id="phone-translator">
                 <dt>手机通话翻译器</dt>
                 <dd>把翻译做成插上手机就能用的 USB 音频配件。通话双方可以继续用原来的 App，音频通过配件实时传输。</dd>
-                <dd class="source-links"><a href="https://www.bilibili.com/video/BV1cJXrYdED1/">观看产品宣传片（B 站） <span aria-hidden="true">↗</span></a></dd>
+                <dd class="source-links"><a href="https://www.bilibili.com/video/BV1cJXrYdED1/">观看产品宣传片（B 站） <span aria-hidden="true">↗</span></a><a href="./videos/#translation-film">在视频索引中查看 <span aria-hidden="true">→</span></a></dd>
               </div>
               <div><dt>机器人语音与动作交互</dt><dd>把唤醒词、语音识别和动作控制接在一起，让机器人听到一句指令后，既能开口回应，也能做出相应的动作。</dd></div>
               <div><dt>穿戴式数据采集系统</dt><dd>把多种传感器接入穿戴设备，在设备端记录数据，再到云端整理，供模型训练使用。</dd></div>
@@ -159,10 +174,17 @@
           <div class="source-links"><a href="https://mp.weixin.qq.com/s/iTKKlPs8FXT69p2a8tlDmQ">微信人物专访 ↗</a><a href="https://community.aijishu.com/a/1060000000448167">松果俊的开发者自述 ↗</a></div>
         </div>
       </section>
+      <section class="personal-note" id="interests" aria-labelledby="interests-heading">
+        <h2 id="interests-heading">工作台之外</h2>
+        <div>
+          <p>我喜欢摄影、徒步和音乐，也喜欢潜水。我是 PADI MSD（名仕潜水员），在开放水域最深潜到过 42.3 米。</p>
+          <p>2027 年，我计划去菲律宾潜水，目标深度是 108 米。</p>
+        </div>
+      </section>
     </div>
     <section class="contact" id="contact" aria-labelledby="contact-heading">
       <div class="container contact-inner">
-        <div><h2 id="contact-heading">一起聊聊电子制作</h2><p>我的制作视频在 B 站，技术笔记在 CSDN。欢迎带着你正在做的项目来群里聊。离开工作台，我也喜欢摄影、徒步和音乐。</p></div>
+        <div><h2 id="contact-heading">一起聊聊电子制作</h2><p>我的制作视频在 B 站，技术笔记在 CSDN。欢迎带着你正在做的项目来群里聊。</p></div>
         <div class="contact-links">
           <a href="https://space.bilibili.com/12844784">Bilibili <span aria-hidden="true">↗</span></a>
           <a href="https://blog.csdn.net/qq_36229876">CSDN <span aria-hidden="true">↗</span></a>
