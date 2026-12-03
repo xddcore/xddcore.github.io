@@ -5,26 +5,29 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>董程森 · xddcore 的个人主页</title>
   <meta name="description" content="董程森（Chengsen Dong / xddcore）的个人主页。掌上 Linux 电脑、物联网手表、通话翻译与机器人交互，以及从 51 单片机开始的电子制作故事。">
-  <meta name="theme-color" content="#f8f7f2">
+  <meta name="theme-color" content="#fcfcfc">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="zh_CN">
   <meta property="og:title" content="董程森 · xddcore / Chengsen Dong">
   <meta property="og:description" content="从画电路板到写固件，我做过的开源作品和一路走来的经历。">
   <meta property="og:url" content="https://xddcore.github.io/">
-  <meta property="og:image" content="https://xddcore.github.io/assets/zero-hero.webp">
+  <meta property="og:image" content="https://xddcore.github.io/assets/zero-exhibit.webp">
   <link rel="canonical" href="https://xddcore.github.io/">
   <link rel="icon" href="assets/favicon.png" type="image/png">
   <link rel="preload" href="assets/instrument-serif-regular.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="style.css">
   <script src="site.js" defer></script>
+  <script src="hero-field.js" defer></script>
 </head>
 <body id="top">
   <a class="skip-link" href="#main">跳到正文</a>
   <header class="masthead">
     <div class="container header-inner">
       <a class="brand" href="#top" aria-label="xddcore，返回页首"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>xddcore</a>
-      <nav aria-label="主导航">
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-nav" hidden>菜单 <span aria-hidden="true">☰</span></button>
+      <nav id="main-nav" aria-label="主导航">
         <a href="#projects">作品</a>
+        <a href="#honors">荣誉</a>
         <a href="#experience">经历</a>
         <a href="#contact">联系</a>
         <a class="github-link" href="https://github.com/xddcore">GitHub <span aria-hidden="true">↗</span></a>
@@ -33,41 +36,42 @@
   </header>
 
   <main id="main">
-    <div class="container">
       <section class="hero" aria-labelledby="name">
-        <div class="intro">
-          <p class="role"><span class="role-dot" aria-hidden="true"></span>嵌入式系统<span class="divider" aria-hidden="true">/</span>机器人与智能硬件</p>
-          <h1 id="name" lang="en">Chengsen<br><em>Dong</em><span class="name-dot" aria-hidden="true">.</span></h1>
-          <p class="intro-text">你好，我叫董程森，网上用 xddcore。喜欢把自己写的代码装进能拿在手里的东西。做过 Linux 小电脑、物联网手表，也做过插上手机就能翻译通话的小配件。</p>
-          <div class="hero-links">
-            <a class="primary-link" href="#projects">看我的作品 <span aria-hidden="true">↓</span></a>
-            <a class="text-link" href="#story">读我的故事 <span aria-hidden="true">↓</span></a>
+        <div class="hero-grid container">
+          <div class="intro">
+            <p class="role">嵌入式系统 · 机器人 · 智能硬件</p>
+            <h1 id="name">董程森<span lang="en">Chengsen Dong</span></h1>
+            <p class="intro-text">你好，我是 xddcore。喜欢把自己写的代码装进能拿在手里的东西。做过 Linux 小电脑、物联网手表，也做过插上手机就能翻译通话的小配件。</p>
+            <div class="hero-links"><a class="primary-link" href="#projects">看我的作品 <span aria-hidden="true">↓</span></a><a class="text-link" href="#story">读我的故事 <span aria-hidden="true">↗</span></a></div>
+          </div>
+          <div class="hero-art" aria-hidden="true">
+            <img id="field-poster" src="assets/board-field.webp" alt="" width="1140" height="771" fetchpriority="high">
+            <canvas id="board-field"></canvas>
           </div>
         </div>
-        <figure class="feature">
-          <div class="feature-image">
-            <img id="feature-photo" src="assets/zero-hero.webp" alt="透明外壳的 Zero Linux Board 放在键盘上，壳内的电路板清晰可见" fetchpriority="high" width="1280" height="960">
-            <div class="view-switch" role="group" aria-label="切换项目照片" hidden>
-              <button type="button" data-view="case" aria-pressed="true">整机</button>
-              <button type="button" data-view="board" aria-pressed="false">电路板</button>
-            </div>
-          </div>
-          <figcaption><a href="https://github.com/xddcore/Zero_Linux_Board"><span class="caption-mark" aria-hidden="true"></span>Zero Linux Board <span aria-hidden="true">↗</span></a><span>2023</span></figcaption>
-        </figure>
       </section>
-
+    <div class="container">
       <section class="projects section" id="projects" aria-labelledby="project-heading">
         <div class="section-head">
           <h2 id="project-heading">开源作品</h2>
           <a class="text-link" href="https://github.com/xddcore?tab=repositories">全部仓库 <span aria-hidden="true">↗</span></a>
         </div>
+        <article class="exhibit">
+          <div class="feature-image">
+            <img id="feature-photo" src="assets/zero-exhibit.webp" alt="双手握住透明外壳的 Zero Linux Board 掌上电脑，屏幕正在运行横版游戏" width="1600" height="800">
+            <i class="corner tl" aria-hidden="true"></i><i class="corner tr" aria-hidden="true"></i><i class="corner bl" aria-hidden="true"></i><i class="corner br" aria-hidden="true"></i>
+            <div class="view-switch" role="group" aria-label="切换项目照片" hidden>
+              <button type="button" data-view="handheld" aria-pressed="true">整机</button>
+              <button type="button" data-view="case" aria-pressed="false">外壳</button>
+              <button type="button" data-view="board" aria-pressed="false">电路板</button>
+            </div>
+          </div>
+          <div class="exhibit-caption">
+            <div><p class="project-meta">嵌入式 Linux <span>2023</span></p><h3 lang="en">Zero Linux Board</h3></div>
+            <div><p class="project-desc">一台能握在手里的 Linux 小电脑。49 × 49 mm 的核心板上放着全志 F1C200S 和 RP2040，我给它加上了屏幕和透明外壳。</p><a class="text-link" href="https://github.com/xddcore/Zero_Linux_Board">电路、固件与制作记录 <span aria-hidden="true">↗</span></a></div>
+          </div>
+        </article>
         <div class="project-grid">
-          <article><a class="project" href="https://github.com/xddcore/Zero_Linux_Board">
-            <div class="project-image"><img src="assets/zero-board.webp" alt="蓝色 Zero Linux Board 核心板与一枚硬币的大小对比" width="960" height="626" loading="lazy"></div>
-            <p class="project-meta"><span>嵌入式 Linux</span><span>2023</span></p>
-            <h3 lang="en">Zero Linux Board <span aria-hidden="true">↗</span></h3>
-            <p class="project-desc">把全志 F1C200S 和 RP2040 装进一块 49 × 49 mm 的板子。后来加上屏幕和透明外壳，成了能握在手里的 Linux 小电脑。</p>
-          </a></article>
           <article><a class="project" href="https://github.com/xddcore/OpenNNA2.0">
             <div class="project-image"><img src="assets/opennna.webp" alt="OpenNNA 2.0 的 MNIST 示例输入，28 × 28 个像素组成的手写数字 5" width="1000" height="600" loading="lazy"></div>
             <p class="project-meta"><span>机器学习 · C99</span><span>2022</span></p>
@@ -83,6 +87,32 @@
         </div>
       </section>
 
+      <section class="honors section" id="honors" aria-labelledby="honors-heading">
+        <div class="honors-layout">
+          <div class="honors-intro">
+            <h2 id="honors-heading">荣誉与奖项</h2>
+            <p class="year-range"><span>2017</span><i aria-hidden="true"></i><span>2024</span></p>
+            <div class="award-filters" role="group" aria-label="筛选荣誉类别" hidden>
+              <button type="button" data-filter="all" aria-pressed="true">全部</button>
+              <button type="button" data-filter="competition" aria-pressed="false">竞赛</button>
+              <button type="button" data-filter="academic" aria-pressed="false">学业</button>
+              <button type="button" data-filter="writing" aria-pressed="false">写作</button>
+            </div>
+            <p id="award-status" class="sr-only" role="status"></p>
+          </div>
+          <ol class="award-list">
+            <li data-kind="writing"><time datetime="2024">2024</time><div><h3>NVIDIA 百万中国开发者故事征文</h3><p>以「松果俊」署名发表《一位全职开发者的 NVIDIA 故事》。</p><a href="https://community.aijishu.com/a/1060000000450695">主办方获奖公告 <span aria-hidden="true">↗</span></a></div><strong>二等奖</strong></li>
+            <li data-kind="competition"><time datetime="2022">2022</time><div><h3>海峡两岸大学生集成电路与电子设计邀请赛</h3></div><strong>一等奖</strong></li>
+            <li data-kind="academic"><time datetime="2022">2022</time><div><h3>Best APM in the EERE Cluster Award</h3><p>英国中央兰开夏大学 · 电子工程本科。</p></div><strong>学业荣誉</strong></li>
+            <li data-kind="competition"><time datetime="2021">2021</time><div><h3>第七届中国国际「互联网+」大学生创新创业大赛</h3><p>与队友一起设计智能太阳能供暖与热水管理平台，参加高教主赛道国际项目。</p><a href="https://www.moe.gov.cn/srcsite/A08/s5672/202202/t20220222_601209.html">教育部获奖名单 <span aria-hidden="true">↗</span></a></div><strong>团队铜奖</strong></li>
+            <li data-kind="competition"><time datetime="2019">2019</time><div><h3>第 34 届云南省青少年科技创新大赛</h3></div><strong>三等奖</strong></li>
+            <li data-kind="competition"><time datetime="2018">2018</time><div><h3>第五届国际青少年创新设计大赛</h3><p>安宁中学「灵盾」队，国际决赛。</p><a href="https://www.ynanzx.net/xwdt/jtdt/202511/20251113_3346.html">学校报道 <span aria-hidden="true">↗</span></a></div><strong>团队金奖</strong></li>
+            <li data-kind="competition"><time datetime="2018">2018</time><div><h3>创客大赛（中国）</h3></div><strong>一等奖</strong></li>
+            <li data-kind="competition"><time datetime="2017">2017</time><div><h3>首届全国中小学生创·造大赛</h3><p>「南极城」队设计温差发电机和物联网环境监测设备。我和三位队友还分别获得了院士特别奖。</p><a href="https://www.kunming.cn/zhuanti/c/2019-06-24/12670087.shtml">参赛队员记录 <span aria-hidden="true">↗</span></a></div><strong>团队一等奖</strong></li>
+            <li data-kind="competition"><time datetime="2017">2017</time><div><h3>第 32 届云南省青少年科技创新大赛</h3></div><strong>二等奖</strong></li>
+          </ol>
+        </div>
+      </section>
       <section class="experience section" id="experience" aria-labelledby="experience-heading">
         <div class="section-head"><h2 id="experience-heading">产品与教育经历</h2></div>
         <div class="history-grid">
