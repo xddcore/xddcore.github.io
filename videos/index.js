@@ -4,22 +4,27 @@ const rows = [...catalog.querySelectorAll(".video-year li")];
 const topicButtons = [...catalog.querySelectorAll("[data-filter]")];
 const queryField = document.getElementById("video-search");
 const status = document.getElementById("catalog-status");
-const empty = document.getElementById("catalog-empty");
+const reset = document.getElementById("reset-catalog");
 const pager = document.getElementById("catalog-pager");
 const previous = document.getElementById("previous-page");
 const next = document.getElementById("next-page");
 const pageMark = document.getElementById("page-mark");
 const pageSize = 10;
-const url = new URL(location.href);
-const initialTopic = url.searchParams.get("topic");
-let topic = topicButtons.some(button => button.dataset.filter === initialTopic) ? initialTopic : "all";
-let pageNumber = Number.parseInt(url.searchParams.get("page"), 10) || 1;
-queryField.value = url.searchParams.get("q") || "";
+let topic;
+let pageNumber;
 
 function normalize(value) {
   return value.normalize("NFKC").toLowerCase().trim();
 }
 const topicNames = new Map(topicButtons.map(button => [button.dataset.filter, button.textContent.trim()]));
+function restoreCatalog() {
+  const params = new URLSearchParams(location.search);
+  const requestedTopic = params.get("topic");
+  topic = topicNames.has(requestedTopic) ? requestedTopic : "all";
+  pageNumber = Number.parseInt(params.get("page"), 10) || 1;
+  queryField.value = params.get("q") || "";
+  render();
+}
 const searchText = new Map(rows.map(row => [row, normalize([
   row.querySelector(".video-title").textContent,
   row.querySelector("time").dateTime,
@@ -27,7 +32,7 @@ const searchText = new Map(rows.map(row => [row, normalize([
   topicNames.get(row.dataset.topic)
 ].join(" "))]));
 
-function render() {
+function render(updateAnchor = false) {
   const terms = normalize(queryField.value).split(/\s+/).filter(Boolean);
   const matches = rows.filter(row => (topic === "all" || row.dataset.topic === topic)
     && terms.every(term => searchText.get(row).includes(term)));
@@ -42,12 +47,13 @@ function render() {
   }
   for (const button of topicButtons) button.setAttribute("aria-pressed", String(button.dataset.filter === topic));
   status.textContent = matches.length ? "显示 " + (start + 1) + "–" + (start + visible.size) + " 条，共 " + matches.length + " 条" : "没有匹配的投稿";
-  empty.hidden = matches.length !== 0;
+  reset.hidden = topic === "all" && !queryField.value;
   pager.hidden = pages === 1;
   previous.disabled = pageNumber === 1;
   next.disabled = pageNumber === pages;
   pageMark.textContent = pageNumber + " / " + pages;
   const current = new URL(location.href);
+  if (updateAnchor) current.hash = "catalog";
   for (const [key, value] of [["topic", topic === "all" ? "" : topic], ["q", queryField.value.trim()], ["page", pageNumber === 1 ? "" : String(pageNumber)]]) {
     if (value) current.searchParams.set(key, value);
     else current.searchParams.delete(key);
@@ -57,32 +63,33 @@ function render() {
 
 catalog.classList.add("is-interactive");
 document.getElementById("catalog-controls").hidden = false;
-status.hidden = false;
+document.getElementById("catalog-results").hidden = false;
 for (const button of topicButtons) {
   button.addEventListener("click", () => {
     topic = button.dataset.filter;
     pageNumber = 1;
-    render();
+    render(true);
   });
 }
 queryField.addEventListener("input", () => {
   pageNumber = 1;
-  render();
+  render(true);
 });
 function changePage(step) {
   pageNumber += step;
-  render();
+  render(true);
   const heading = document.getElementById("catalog-heading");
   heading.focus({preventScroll:true});
   catalog.scrollIntoView({block:"start"});
 }
 previous.addEventListener("click", () => changePage(-1));
 next.addEventListener("click", () => changePage(1));
-document.getElementById("reset-catalog").addEventListener("click", () => {
+reset.addEventListener("click", () => {
   topic = "all";
   queryField.value = "";
   pageNumber = 1;
-  render();
-  queryField.focus();
+  render(true);
+  topicButtons[0].focus({preventScroll: true});
 });
-render();
+window.addEventListener("popstate", restoreCatalog);
+restoreCatalog();

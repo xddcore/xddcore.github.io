@@ -15,9 +15,9 @@
   <link rel="canonical" href="https://xddcore.github.io/">
   <link rel="icon" href="assets/favicon.png" type="image/png">
   <link rel="preload" href="assets/instrument-serif-regular.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="style.css?v=20261203.6">
-  <script src="navigation.js?v=20261203.4" defer></script>
-  <script src="site.js?v=20261203.5" defer></script>
+  <link rel="stylesheet" href="style.css?v=20261203.7">
+  <script src="navigation.js?v=20261203.7" defer></script>
+  <script src="site.js?v=20261203.7" defer></script>
 </head>
 <body id="top">
   <a class="skip-link" href="#main">跳到正文</a>
@@ -27,18 +27,18 @@
       <nav class="page-nav" aria-label="站点导航">
         <a href="#top" aria-current="page">个人主页</a>
         <a href="./videos/">视频索引</a>
+        <a href="./photography/">摄影选集</a>
       </nav>
       <details class="chapter-menu">
-        <summary class="menu-toggle">目录 <span class="menu-icon" aria-hidden="true"></span></summary>
+        <summary class="menu-toggle"><span class="menu-label">目录</span> <span class="menu-icon" aria-hidden="true"></span></summary>
         <nav id="main-nav" aria-label="主页章节">
           <a href="#now">近况</a>
-          <a href="#projects">作品</a>
-          <a href="#story">故事</a>
-          <a href="#honors">荣誉</a>
-          <a href="#experience">经历</a>
-          <a href="#interests">爱好</a>
-          <a href="./photography/">摄影选集</a>
-          <a href="#contact">联系</a>
+          <a href="#projects">开源作品</a>
+          <a href="#story">创客故事</a>
+          <a href="#honors">荣誉与奖项</a>
+          <a href="#experience">产品与教育</a>
+          <a href="#interests">工作台之外</a>
+          <a href="#contact">联系我</a>
           <a class="github-link" href="https://github.com/xddcore">GitHub <span aria-hidden="true">↗</span></a>
         </nav>
       </details>
@@ -88,7 +88,7 @@
           <figure class="project-plate">
             <div class="feature-image"><img id="feature-photo" src="assets/zero-board.webp" alt="蓝色 Zero Linux Board 核心板与一枚硬币的大小对比" width="960" height="626" loading="lazy"></div>
             <figcaption class="plate-foot">
-              <span id="feature-caption">49 × 49 mm 核心板，与硬币并排。</span>
+              <span id="feature-caption" role="status">49 × 49 mm 核心板，与硬币并排。</span>
               <div class="view-switch" role="group" aria-label="切换项目照片" hidden>
                 <button type="button" data-view="board" aria-pressed="true">电路板</button>
                 <button type="button" data-view="case" aria-pressed="false">外壳</button>
@@ -194,8 +194,8 @@
       <section class="field-notes section" id="interests" aria-labelledby="interests-heading">
         <div class="field-copy">
           <h2 id="interests-heading">工作台之外</h2>
-          <p>我喜欢摄影、徒步和音乐，也喜欢潜水。我是 PADI MSD（名仕潜水员），在开放水域最深潜到过 42.3 米。</p>
-          <p>2027 年，我计划去菲律宾潜水，目标深度是 108 米。</p>
+          <p>我喜欢摄影、徒步和音乐，也喜欢潜水。我是 <span class="measure">PADI MSD</span>（名仕潜水员），在开放水域最深潜到过 <span class="measure">42.3 米</span>。</p>
+          <p>2027 年，我计划去菲律宾潜水，目标深度是 <span class="measure">108 米</span>。</p>
           <div class="source-links"><a href="https://www.bilibili.com/video/BV1TU4y1H7ds/">用 35mm 镜头拍星空 <span aria-hidden="true">↗</span></a></div>
         </div>
         <a class="field-photo" href="./photography/" aria-labelledby="field-title field-link">

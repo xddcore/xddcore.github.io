@@ -13,10 +13,10 @@
   <meta property="og:image" content="https://xddcore.github.io/assets/video-translator.webp">
   <link rel="canonical" href="https://xddcore.github.io/videos/">
   <link rel="icon" href="../assets/favicon.png" type="image/png">
-  <link rel="stylesheet" href="../style.css?v=20261203.6">
-  <link rel="stylesheet" href="index.css?v=20261203.5">
-  <script src="../navigation.js?v=20261203.4" defer></script>
-  <script src="index.js" defer></script>
+  <link rel="stylesheet" href="../style.css?v=20261203.7">
+  <link rel="stylesheet" href="index.css?v=20261203.7">
+  <script src="../navigation.js?v=20261203.7" defer></script>
+  <script src="index.js?v=20261203.7" defer></script>
 </head>
 <body id="top" class="film-page">
   <a class="skip-link" href="#main">跳到正文</a>
@@ -25,14 +25,14 @@
       <a class="brand" href="../" aria-label="xddcore，返回个人主页"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>xddcore</a>
       <nav class="page-nav" aria-label="站点导航">
         <a href="../">个人主页</a>
-        <a href="./" aria-current="page">视频索引</a>
+        <a href="#top" aria-current="page">视频索引</a>
+        <a href="../photography/">摄影选集</a>
       </nav>
       <details class="chapter-menu">
-        <summary class="menu-toggle">目录 <span class="menu-icon" aria-hidden="true"></span></summary>
+        <summary class="menu-toggle"><span class="menu-label">目录</span> <span class="menu-icon" aria-hidden="true"></span></summary>
         <nav id="main-nav" aria-label="视频索引章节">
           <a href="#picks-heading">精选视频</a>
           <a href="#catalog">全部投稿</a>
-          <a href="../photography/">摄影选集</a>
           <a class="github-link" href="https://github.com/xddcore">GitHub <span aria-hidden="true">↗</span></a>
         </nav>
       </details>
@@ -87,7 +87,10 @@
           </div>
           <label class="catalog-search"><span class="sr-only">搜索标题、关键词或年份</span><input type="search" id="video-search" placeholder="搜索标题、关键词或年份" autocomplete="off"></label>
         </div>
-        <p id="catalog-status" role="status" aria-live="polite" hidden></p>
+        <div class="catalog-results" id="catalog-results" hidden>
+          <p id="catalog-status" role="status"></p>
+          <button type="button" id="reset-catalog" aria-label="清除筛选，浏览全部投稿" hidden>清除筛选</button>
+        </div>
         <div class="catalog-groups">
 <details class="video-year" open>
   <summary>2025 <span>1 条投稿</span></summary>
@@ -219,7 +222,6 @@
   </ul>
 </details>
         </div>
-        <div id="catalog-empty" hidden><button type="button" id="reset-catalog">清除筛选，浏览全部投稿</button></div>
         <nav class="catalog-pager" id="catalog-pager" aria-label="投稿分页" hidden>
           <button type="button" id="previous-page">上一页</button>
           <span id="page-mark" aria-label="当前页码"></span>

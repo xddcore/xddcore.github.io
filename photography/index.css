@@ -84,5 +84,4 @@
 @media (max-width: 370px) {
   .folio-title { align-items: start; flex-direction: column; }
   .folio-intro br { display: none; }
-  .folio-intro span { display: inline; }
 }
