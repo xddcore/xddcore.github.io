@@ -1,22 +1,21 @@
-const header = document.querySelector(".masthead");
-const menuToggle = document.querySelector(".menu-toggle");
-const navigation = document.getElementById("main-nav");
+const chapterMenu = document.querySelector(".chapter-menu");
+const menuToggle = chapterMenu.querySelector("summary");
 
-menuToggle.hidden = false;
-header.classList.add("menu-ready");
 function closeMenu() {
-  menuToggle.setAttribute("aria-expanded", "false");
+  chapterMenu.open = false;
 }
-menuToggle.addEventListener("click", () => {
-  const open = menuToggle.getAttribute("aria-expanded") === "true";
-  menuToggle.setAttribute("aria-expanded", String(!open));
+
+chapterMenu.querySelector("nav").addEventListener("click", closeMenu);
+document.addEventListener("pointerdown", event => {
+  if (!chapterMenu.contains(event.target)) closeMenu();
 });
-navigation.addEventListener("click", closeMenu);
-document.querySelector(".page-nav").addEventListener("click", closeMenu);
+chapterMenu.addEventListener("focusout", event => {
+  if (event.relatedTarget && !chapterMenu.contains(event.relatedTarget)) closeMenu();
+});
 document.addEventListener("keydown", event => {
-  if (event.key === "Escape" && menuToggle.getAttribute("aria-expanded") === "true") {
+  if (event.key === "Escape" && chapterMenu.open) {
     closeMenu();
     menuToggle.focus();
   }
 });
-matchMedia("(max-width: 900px)").addEventListener("change", closeMenu);
+window.addEventListener("pagehide", closeMenu);
