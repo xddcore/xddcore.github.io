@@ -52,7 +52,7 @@
 }
 .hover-note-quote { display: block; font: 500 18px/1.55 var(--serif); text-wrap: balance; }
 .hover-note-byline { display: flex; gap: 10px; align-items: baseline; color: var(--note-meta); margin-top: 5px; }
-.hover-note-author { font: italic 400 18px/1.15 var(--serif); }
+.hover-note-author { font: 400 18px/1.15 var(--serif); }
 .hover-note-detail { font: 400 11px/1.5 var(--mono); letter-spacing: .06em; }
 @media (prefers-reduced-motion: no-preference) {
   #hover-note {
@@ -104,7 +104,7 @@
   align-items: baseline;
   margin-top: 3px;
 }
-.portrait-note-source i { font: italic 400 16px/1 var(--serif); }
+.portrait-note-source i { font: 400 16px/1 var(--serif); }
 .portrait-note-detail { font: 400 10px/1.2 var(--mono); letter-spacing: .04em; }
 @media (max-width: 700px) and (orientation: landscape) {
   .portrait-annotation { max-width: 38vw; }
@@ -129,4 +129,23 @@
   .portrait-name:has(#portrait-note-toggle[aria-expanded="true"]) + .portrait-intro { margin-top: 98px; }
 }
 
-.hover-note-author[lang="zh-CN"], .portrait-note-author[lang="zh-CN"] { font-style: normal; }
+:is(.hover-note-quote, .portrait-note-text)[data-voice="jobs"] {
+  font-family: var(--sans);
+  font-weight: 400;
+}
+.note-underline {
+  position: relative;
+  white-space: nowrap;
+}
+.note-underline::after {
+  content: "";
+  position: absolute;
+  inset-inline: 1%;
+  bottom: -.08em;
+  height: .13em;
+  border-bottom: .08em solid currentColor;
+  border-radius: 0 0 60% 30%;
+  transform: rotate(-1.5deg);
+  opacity: .75;
+  pointer-events: none;
+}

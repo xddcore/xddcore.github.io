@@ -1,5 +1,5 @@
 import { sources } from "./jobs-sources.js?v=3";
-import { observations } from "./personal-observations.js?v=2";
+import { observations } from "./personal-observations.js?v=3";
 
 (() => {
   const toggle = document.getElementById("hover-toggle");
@@ -17,9 +17,11 @@ import { observations } from "./personal-observations.js?v=2";
     detail: portraitNote.querySelector(".portrait-note-detail")
   };
   const entries = [
-    ...observations.map(({ text }) => ({ text, author: "董程森", lang: "zh-CN", detail: "手记 · 据公开作品整理" })),
+    ...observations.map(({ text, underline }) => ({
+      text, underline, voice: "personal", author: "董程森", lang: "zh-CN", detail: "手记 · 据公开作品整理"
+    })),
     ...sources.flatMap(({ year, notes }) => notes.map(([, text]) => ({
-      text, author: "Steve Jobs", lang: "en", detail: year + " · 意译"
+      text, voice: "jobs", author: "Steve Jobs", lang: "en", detail: year + " · 意译"
     })))
   ];
   if (!entries.length) return;
@@ -91,7 +93,16 @@ import { observations } from "./personal-observations.js?v=2";
   }
 
   function renderNote(entry, fields) {
-    fields.text.textContent = entry.text;
+    fields.text.dataset.voice = entry.voice;
+    const start = entry.underline ? entry.text.indexOf(entry.underline) : -1;
+    if (start >= 0) {
+      const phrase = document.createElement("span");
+      phrase.className = "note-underline";
+      phrase.textContent = entry.underline;
+      fields.text.replaceChildren(entry.text.slice(0, start), phrase, entry.text.slice(start + entry.underline.length));
+    } else {
+      fields.text.textContent = entry.text;
+    }
     fields.author.textContent = entry.author;
     fields.author.lang = entry.lang;
     fields.detail.textContent = entry.detail;

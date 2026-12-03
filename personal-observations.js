@@ -9,6 +9,7 @@ export const observations = [
   {
     section: "projects",
     text: "掌上电脑的外壳拧上四颗螺丝，还能透过开槽看见板上的丝印。",
+    underline: "四颗螺丝",
     source: "https://xddcore.github.io/#feature-photo"
   },
   {
@@ -19,6 +20,7 @@ export const observations = [
   {
     section: "projects",
     text: "我做的那块手表，里面两块电路板靠一条排线连着。",
+    underline: "一条排线",
     source: "https://github.com/xddcore/PineconePiWatch/blob/7a9590fc76d097764f160e3f19c850248ae6c32b/README.md#L18-L25"
   },
   {
@@ -29,6 +31,7 @@ export const observations = [
   {
     section: "interests",
     text: "隔着绿窗框拍海岸，画面左边刚好有个行人。",
+    underline: "绿窗框",
     source: "https://xddcore.github.io/assets/photography/green-window.webp"
   },
 
@@ -76,6 +79,7 @@ export const observations = [
   {
     section: "story",
     text: "小董董工作室三周年时，我把一块电路板做成了纪念尺。",
+    underline: "纪念尺",
     source: "https://github.com/xddcore/PCB_Ruler/blob/8f201a5f82bfef722d6ba4154023b3f11a7ca942/README.md#L1-L9"
   },
   {
@@ -88,6 +92,7 @@ export const observations = [
   {
     section: "projects",
     text: "松果派 Nano 可以直接插进面包板，八颗 LED 就在板上。",
+    underline: "八颗 LED",
     source: "https://github.com/PineconePi/Pinecone_Pi_Nano/blob/435a3aa4a0f038fd18001c6cd9a3fad62b71eae3/README.md#L2-L7"
   },
   {
@@ -113,6 +118,7 @@ export const observations = [
   {
     section: "projects",
     text: "手表能从 Type-C 口充电，电量够不够，看那四格指示灯就知道。",
+    underline: "四格指示灯",
     source: "https://github.com/xddcore/PineconePiWatch/blob/7a9590fc76d097764f160e3f19c850248ae6c32b/README.md#L25-L27"
   },
 
@@ -120,11 +126,13 @@ export const observations = [
   {
     section: "projects",
     text: "做掌上电脑时，我把跑 Linux 的芯片和 RP2040 放进一块 49 毫米见方的板子。",
+    underline: "49 毫米见方",
     source: "https://github.com/xddcore/Zero_Linux_Board/blob/540fcfae243e9fa5f6f44f13af081e72a59218ba/README.md#L20-L26"
   },
   {
     section: "projects",
     text: "掌上电脑的 Type-C 插头翻个面，就能从 USB 切到串口终端。",
+    underline: "插头翻个面",
     source: "https://github.com/xddcore/Zero_Linux_Board/blob/540fcfae243e9fa5f6f44f13af081e72a59218ba/README.md#L164-L168"
   },
   {
@@ -150,6 +158,7 @@ export const observations = [
   {
     section: "projects",
     text: "我给掌上电脑移植了登月游戏。左右倾斜能侧推，点一下屏幕就向上喷气。",
+    underline: "点一下屏幕",
     source: "https://github.com/xddcore/TinyLander-Linux-fb/blob/093ed7e2e14e4b1f14e065ae8ac9730031b5d226/README.md#L12-L31"
   },
   {
@@ -192,6 +201,7 @@ export const observations = [
   {
     section: "projects",
     text: "第二版 OpenNNA 里，一个算子占一个 C 文件，想自己写算子就有地方下手。",
+    underline: "一个 C 文件",
     source: "https://github.com/xddcore/OpenNNA2.0/blob/d9f36c039eb208b8e82e2537a4baccf9a28bd096/README.md#L25-L31"
   },
   {
@@ -244,6 +254,7 @@ export const observations = [
   {
     section: "experience",
     text: "在树莓派上边录边判断打印声音，一次推理算得太久，就可能漏掉下一声。",
+    underline: "漏掉下一声",
     source: "https://github.com/xddcore/SLA3DPrinterAssistant/blob/ef497b24b43c527e74755c469b4feb018c03bcd9/README.md#L20-L23"
   },
   {
@@ -254,6 +265,7 @@ export const observations = [
   {
     section: "experience",
     text: "测 SleepPanda 的蜂鸣器时，程序要等人亲耳听见，按下 Y，才算过关。",
+    underline: "按下 Y",
     source: "https://github.com/xddcore/SleepPanda/blob/02376419639e46c1f5a0dd416a0eb42fe7d3e716/README.md#L550-L555"
   },
   {
@@ -283,6 +295,7 @@ export const observations = [
   {
     section: "interests",
     text: "山脊那张照片里，两根铁轨越靠近远山，彼此看起来就越近。",
+    underline: "两根铁轨",
     source: "https://xddcore.github.io/assets/photography/ridge-rail.webp"
   },
   {
@@ -293,6 +306,7 @@ export const observations = [
   {
     section: "interests",
     text: "湖面那张照片里，船几乎只是一个点，身后却拖出两道长长的水纹。",
+    underline: "两道长长的水纹",
     source: "https://xddcore.github.io/assets/photography/wake.webp"
   },
   {
@@ -303,11 +317,13 @@ export const observations = [
   {
     section: "interests",
     text: "薄雪那张照片里，近处的草地是亮的，往山谷里看却是一大片山影。",
+    underline: "一大片山影",
     source: "https://xddcore.github.io/assets/photography/snow-ridge.webp"
   },
   {
     section: "interests",
     text: "山脚那张照片里，天还是蓝的，屋檐底下已经亮起了暖灯。",
+    underline: "暖灯",
     source: "https://xddcore.github.io/assets/photography/town-lights.webp"
   },
   {

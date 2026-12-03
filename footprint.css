@@ -10,7 +10,16 @@
 }
 .field-photo-link:hover #field-link, .field-photo-link:focus-visible #field-link { color: var(--accent); }
 
+.field-photo .dune-caption { display: block; padding-top: 4px; }
+.dune-observation {
+  width: fit-content;
+  color: var(--muted);
+  font: 400 clamp(15px, 1.15vw, 17px)/1.7 "Kaiti SC", STKaiti, KaiTi, var(--serif);
+}
 .field-photo .footprints {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
   align-items: center;
   gap: 0 14px;
   margin-top: 10px;
