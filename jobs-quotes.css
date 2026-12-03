@@ -1,51 +1,12 @@
-.jobs-reader {
-  max-width: 32rem;
-  margin-top: clamp(24px, 3vw, 42px);
-  border-top: 1px solid var(--line);
-}
-.jobs-reader summary {
-  display: flex;
-  align-items: center;
-  gap: .75em;
-  min-height: 44px;
-  width: fit-content;
-  cursor: pointer;
-  list-style: none;
-  color: var(--ink);
-  font: 500 14px/1.55 var(--sans);
-}
-.jobs-reader summary::-webkit-details-marker { display: none; }
-.jobs-reader summary::before {
-  content: "";
-  width: 7px;
-  height: 7px;
-  border: solid var(--accent);
-  border-width: 1.5px 1.5px 0 0;
-  transform: rotate(45deg);
-}
-.jobs-reader[open] summary::before { transform: rotate(135deg); }
-.jobs-reader ol { padding: 0; list-style: none; }
-.jobs-reader li { padding: 14px 0; border-bottom: 1px solid var(--line); }
-.jobs-reader q { display: block; font: 500 clamp(16px, 1.35vw, 20px)/1.65 var(--serif); quotes: none; }
-.jobs-reader li a {
-  display: inline-flex;
-  gap: .6em;
-  align-items: baseline;
-  padding-block: 6px;
-  color: var(--muted);
-  font: 400 13px/1.5 var(--sans);
-}
-.jobs-reader li a:hover, .jobs-reader summary:hover, #jobs-toggle:hover { color: var(--accent); }
-.jobs-reader time, .jobs-note-year { font: 400 11px/1.5 var(--mono); }
-.jobs-settings { display: flex; align-items: center; gap: 5px 20px; flex-wrap: wrap; margin-top: 9px; }
-.jobs-settings a { text-decoration: underline; text-underline-offset: 3px; }
-.jobs-settings a:hover { color: var(--accent); }
-.jobs-settings small, #jobs-toggle { font: 400 12px/1.6 var(--sans); color: var(--muted); }
 #jobs-toggle {
   display: inline-flex;
   gap: 8px;
   align-items: center;
   min-height: 44px;
+  margin-inline-start: auto;
+  margin-inline-end: clamp(4px, 1vw, 16px);
+  font: inherit;
+  color: var(--muted);
   background: transparent;
   border: 0;
   padding: 0;
@@ -92,7 +53,7 @@
 .jobs-note-quote { display: block; font: 500 18px/1.55 var(--serif); text-wrap: balance; }
 .jobs-note-byline { display: flex; gap: 10px; align-items: baseline; color: var(--note-meta); margin-top: 5px; }
 .jobs-note-author { font: italic 400 18px/1.15 var(--serif); }
-.jobs-note-year { letter-spacing: .06em; }
+.jobs-note-year { font: 400 11px/1.5 var(--mono); letter-spacing: .06em; }
 @media (prefers-reduced-motion: no-preference) {
   #jobs-note {
     transform: translateY(3px);

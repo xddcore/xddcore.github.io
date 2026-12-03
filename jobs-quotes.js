@@ -1,14 +1,14 @@
+import { sources } from "./jobs-sources.js?v=2";
+
 (() => {
-  const reader = document.getElementById("jobs-reader");
   const toggle = document.getElementById("jobs-toggle");
   const note = document.getElementById("jobs-note");
   const quoteText = note.querySelector(".jobs-note-quote");
   const quoteYear = note.querySelector(".jobs-note-year");
-  const quotes = [...reader.querySelectorAll("li")].map(item => ({
-    section: item.dataset.section,
-    text: item.querySelector("q").textContent,
-    year: item.querySelector("time").textContent
-  }));
+  const quotes = sources.flatMap(({ year, notes }) =>
+    notes.map(([section, text]) => ({ section, text, year }))
+  );
+  let remaining = [];
 
   const finePointer = matchMedia("(any-hover: hover) and (any-pointer: fine)");
   const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
@@ -20,7 +20,7 @@
   let anchor = null;
   let dwellTimer;
   let hideTimer;
-  let lastQuote = -1;
+  let lastQuote;
   let lastSection;
 
   try { preference = localStorage.getItem(storageKey); } catch { /* Storage is optional. */ }
@@ -57,7 +57,7 @@
 
   function skip(target) {
     return !target || document.hidden || menu.open || !window.getSelection()?.isCollapsed ||
-      target.closest(controls + ", .masthead, .jobs-reader, dialog[open]");
+      target.closest(controls + ", .masthead, dialog[open]");
   }
 
   function place(x, y, target) {
@@ -128,16 +128,18 @@
     const target = document.elementFromPoint(x, y);
     if (skip(target)) return;
     const section = target.closest("section[id]")?.id;
-    const chapterQuote = section && section !== lastSection
-      ? quotes.findIndex(item => item.section === section) : -1;
-    const index = chapterQuote >= 0 && chapterQuote !== lastQuote
-      ? chapterQuote : (lastQuote + 1) % quotes.length;
-    const quote = quotes[index];
+    if (!remaining.length) remaining = [...quotes];
+    const candidates = remaining.filter(quote => quote !== lastQuote);
+    const themed = section !== lastSection && section
+      ? candidates.filter(quote => quote.section === section) : [];
+    const pool = themed.length ? themed : candidates;
+    const quote = pool[Math.floor(Math.random() * pool.length)];
     quoteText.textContent = quote.text;
     quoteYear.textContent = quote.year;
     note.toggleAttribute("data-dark", Boolean(target.closest(".portrait-cover, .contact")));
     if (!place(x, y, target)) return;
-    lastQuote = index;
+    remaining.splice(remaining.indexOf(quote), 1);
+    lastQuote = quote;
     lastSection = section;
     note.setAttribute("data-visible", "");
     // One note per pause. A stationary pointer never starts a slideshow.

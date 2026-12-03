@@ -18,8 +18,8 @@
   <link rel="preload" href="assets/folio-zh-display.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/instrument-serif-italic.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="style.css?v=20261203.11">
-  <link rel="stylesheet" href="jobs-quotes.css?v=1">
-  <script src="jobs-quotes.js?v=1" defer></script>
+  <link rel="stylesheet" href="jobs-quotes.css?v=2">
+  <script type="module" src="jobs-quotes.js?v=2"></script>
   <script src="navigation.js?v=20261203.7" defer></script>
   <script src="site.js?v=20261203.9" defer></script>
 </head>
@@ -151,18 +151,6 @@
           <p class="history-title"><time datetime="2024">2024</time>《码客人生》人物专访</p>
           <h2 id="story-heading">“人生只有一次，<br>先选热爱的”</h2>
           <a class="text-link" href="https://mp.weixin.qq.com/s/iTKKlPs8FXT69p2a8tlDmQ">读人物专访 <span aria-hidden="true">↗</span></a>
-          <details class="jobs-reader" id="jobs-reader">
-            <summary>我喜欢的乔布斯语录</summary>
-            <ol aria-label="乔布斯讲话和访谈节译">
-              <li data-section="story"><q>要有勇气，跟随自己的内心和直觉。</q><a href="https://news.stanford.edu/stories/2005/06/youve-got-find-love-jobs-says"><time datetime="2005">2005</time>斯坦福大学毕业演讲 <span aria-hidden="true">↗</span></a></li>
-              <li><q>创意，就是把事物联系起来。</q><a href="https://www.wired.com/1996/02/jobs-2/"><time datetime="1996">1996</time>《WIRED》访谈 <span aria-hidden="true">↗</span></a></li>
-              <li data-section="projects"><q>专注，意味着要对另外一百个好点子说不。</q><a href="https://fortune.com/2008/03/17/what-makes-apple-golden/"><time datetime="2008">2008</time>《财富》访谈 <span aria-hidden="true">↗</span></a></li>
-              <li><q>我们有机会把这些东西做得很美。</q><a href="https://book.stevejobsarchive.com/#speech-aspen-1983"><time datetime="1983">1983</time>阿斯彭国际设计大会演讲 <span aria-hidden="true">↗</span></a></li>
-              <li data-section="now"><q>我相信，创业成败之间，大约一半的差别在于能不能坚持下去。</q><a href="https://www.computerworld.com/article/1476597/steve-jobs-interview-one-on-one-in-1995.html"><time datetime="1995">1995</time>Computerworld 口述史访谈 <span aria-hidden="true">↗</span></a></li>
-              <li><q>做出美好的东西，把它带给大家。</q><a href="https://putsomethingback.stevejobsarchive.com/internal-meeting-at-apple"><time datetime="2007">2007</time>苹果内部会议录音 <span aria-hidden="true">↗</span></a></li>
-            </ol>
-            <div class="jobs-settings"><small>原话节译 · <a href="https://www.uschamber.com/co/start/strategy/steve-jobs-quotes-for-business-owners">更多创业语录 <span aria-hidden="true">↗</span></a></small><button id="jobs-toggle" type="button" aria-pressed="true" hidden>鼠标停留时显示语录</button></div>
-          </details>
         </header>
         <div class="story-text">
           <p>2015 年读初二，我买了一块 51 单片机，照着书摸索。初三暑假想用手机控制五路灯带，于是自己画板、写固件，再用 App Inventor 做了个安卓控制端。</p>
@@ -267,7 +255,11 @@
       </div>
     </section>
   </main>
-  <footer class="container footer"><span class="signature" lang="en">Chengsen Dong</span><a href="#top">回到顶部 <span aria-hidden="true">↑</span></a></footer>
+  <footer class="container footer">
+    <span class="signature" lang="en">Chengsen Dong</span>
+    <button type="button" id="jobs-toggle" aria-pressed="true" hidden>悬停动效</button>
+    <a href="#top">回到顶部 <span aria-hidden="true">↑</span></a>
+  </footer>
   <div id="jobs-note" aria-hidden="true">
     <span class="jobs-note-quote"></span>
     <span class="jobs-note-byline"><i class="jobs-note-author" lang="en">Steve Jobs</i><span class="jobs-note-year"></span></span>
