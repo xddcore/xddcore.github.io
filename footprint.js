@@ -1,4 +1,4 @@
-(() => {
+(async () => {
   const config = document.currentScript.dataset.api.trim();
   const local = ["localhost", "127.0.0.1", "[::1]"].includes(location.hostname);
   if (!config && !local) return;
@@ -41,23 +41,20 @@
 
   const activityAge = sample => Math.max(0, Math.round(performance.now() - sample.tick), Date.now() - sample.wall);
 
-  async function post(endpoint, sample) {
-    if (!browserId) {
-      // Serialize first use when two tabs open at once.
-      browserId = navigator.locks
-        ? await navigator.locks.request(storageKey, loadBrowserId)
-        : loadBrowserId();
-    }
+  async function requestCounts(endpoint, sample) {
     const controller = new AbortController();
     const timeout = setTimeout(() => controller.abort(), 10000);
     try {
-      const response = await fetch(api.href.replace(/\/$/, "") + endpoint, {
+      const options = endpoint === "/stats" ? {} : {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        credentials: "omit",
-        cache: "no-store",
         keepalive: Boolean(sample),
         body: JSON.stringify(sample ? { browserId, activityAgeMs: activityAge(sample) } : { browserId }),
+      };
+      const response = await fetch(api.href.replace(/\/$/, "") + endpoint, {
+        ...options,
+        credentials: "omit",
+        cache: "no-store",
         signal: controller.signal,
       });
       if (!response.ok) throw new Error("Request unavailable");
@@ -66,7 +63,7 @@
       const count = value => Number.isSafeInteger(value) && value >= 0;
       const validOrdinal = count(ordinal) && ordinal > 0 && ordinal <= footprints;
       if (!count(visits) || !count(footprints) ||
-          !(validOrdinal || (endpoint === "/visit" && ordinal === null))) {
+          !(validOrdinal || (endpoint !== "/footprint" && ordinal === null))) {
         throw new Error("Invalid counter response");
       }
       return snapshot;
@@ -123,7 +120,7 @@
     const canUpdateReceipt = mode !== "saving";
     if (button && latestVisits === null) button.disabled = true;
     try {
-      const snapshot = await post("/visit", sample);
+      const snapshot = await requestCounts("/visit", sample);
       showSnapshot(snapshot, canUpdateReceipt && generation === writeGeneration);
     } catch {
       failedActivity = sample;
@@ -165,6 +162,30 @@
   }
 
   try {
+    // Serialize first use when two tabs open at once.
+    browserId = navigator.locks
+      ? await navigator.locks.request(storageKey, loadBrowserId)
+      : loadBrowserId();
+  } catch {
+    // Browsers that block site storage can still read the public totals.
+    if (!panel) return;
+    async function readTotals() {
+      button.hidden = true;
+      try {
+        showSnapshot(await requestCounts("/stats"), false);
+        status.textContent = "允许浏览器保存站点数据后，可留下脚印。";
+      } catch {
+        totals.textContent = "";
+        setMode("retryVisit");
+      }
+    }
+    panel.hidden = false;
+    button.addEventListener("click", readTotals);
+    await readTotals();
+    return;
+  }
+
+  try {
     const carried = JSON.parse(sessionStorage.getItem(carryKey) || "[]");
     sessionStorage.removeItem(carryKey);
     for (const wall of carried) {
@@ -181,7 +202,7 @@
     writeGeneration++;
     setMode("saving");
     try {
-      showSnapshot(await post("/footprint"));
+      showSnapshot(await requestCounts("/footprint"));
       trail.classList.add("is-marked");
       setTimeout(() => trail.classList.remove("is-marked"), 2000);
     } catch {

@@ -9,14 +9,18 @@ function closeMenu() {
 
 function updateCurrentChapter() {
   if (!chapterMenu.open) return;
-  const readingLine = chapterHeader.getBoundingClientRect().bottom + 32;
+  const headerBottom = chapterHeader.getBoundingClientRect().bottom;
+  const readingLine = headerBottom + 32;
   let current;
   for (const link of chapters) {
     const section = document.getElementById(link.hash.slice(1));
     if (section && section.getBoundingClientRect().top <= readingLine) current = link;
   }
   if (window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 1) {
-    current = chapters.at(-1);
+    // Short final chapters can share the same scroll position after a jump.
+    const linked = chapters.find(link => link.hash === location.hash);
+    const top = linked && document.getElementById(linked.hash.slice(1))?.getBoundingClientRect().top;
+    current = top >= headerBottom - 1 && top < window.innerHeight ? linked : chapters.at(-1);
   }
   const previous = chapters.find(link => link.hasAttribute("aria-current"));
   if (previous === current) return;

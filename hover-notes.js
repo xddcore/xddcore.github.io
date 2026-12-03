@@ -147,6 +147,11 @@ import { observations } from "./personal-observations.js?v=3";
     if (!portraitNote.hidden && !portraitButton.contains(event.target) &&
         !portraitNote.contains(event.target)) closePortraitNote();
   });
+  portraitButton.addEventListener("focusout", event => {
+    if (!portraitNote.hidden && event.relatedTarget && !portraitNote.contains(event.relatedTarget)) {
+      closePortraitNote();
+    }
+  });
   document.addEventListener("keydown", event => {
     if (event.key === "Escape" && !portraitNote.hidden) closePortraitNote();
   });
@@ -272,6 +277,7 @@ import { observations } from "./personal-observations.js?v=3";
       cancel();
       return;
     }
+    if (!portraitNote.hidden && !event.target.closest(".portrait-cover")) closePortraitNote();
     if (skip(event.target)) {
       dismiss();
       // A wheel scroll can bring readable content under this same position.

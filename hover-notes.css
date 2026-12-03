@@ -89,11 +89,9 @@
 }
 #portrait-note-toggle:focus-visible { outline-color: currentColor; }
 .portrait-annotation {
-  position: absolute;
-  inset-inline: 0;
-  top: calc(100% + 8px);
   max-width: 25rem;
 }
+#portrait-note { padding-top: 8px; }
 .portrait-note-text {
   font: 500 clamp(15px, 2.65vw, 18px)/1.4 var(--serif);
   text-wrap: pretty;
@@ -125,8 +123,11 @@
   .portrait-name[data-touch-notes] .portrait-signature { font-size: 34px; }
 }
 @media (min-width: 701px) {
+  /* Reserve a reading area on touch screens, but let longer notes grow in flow. */
+  .portrait-name[data-touch-notes] .portrait-annotation,
+  .portrait-name:has(#portrait-note-toggle[aria-expanded="true"]) .portrait-annotation { min-height: 5.25rem; }
   .portrait-name[data-touch-notes] + .portrait-intro,
-  .portrait-name:has(#portrait-note-toggle[aria-expanded="true"]) + .portrait-intro { margin-top: 98px; }
+  .portrait-name:has(#portrait-note-toggle[aria-expanded="true"]) + .portrait-intro { margin-top: .875rem; }
 }
 
 :is(.hover-note-quote, .portrait-note-text)[data-voice="jobs"] {

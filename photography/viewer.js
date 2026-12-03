@@ -42,6 +42,7 @@
   let current = 0;
   let opener;
   let pendingImage;
+  let returningToSpread = false;
 
   function clearRecovery() {
     if (document.activeElement === retry) closeButton.focus({ preventScroll: true });
@@ -111,11 +112,16 @@
   }
 
   function dismiss() {
-    viewer.close();
-    if (history.state?.folioViewer) history.back();
+    // Close on popstate so history traversal finishes before returning focus.
+    if (returningToSpread) return;
+    if (history.state?.folioViewer) {
+      returningToSpread = true;
+      history.back();
+    } else viewer.close();
   }
 
   function restore() {
+    returningToSpread = false;
     const selection = history.state?.folioViewer;
     if (selection && links[selection.origin] && links[selection.current]) {
       open(selection);
@@ -176,5 +182,11 @@
   });
   window.addEventListener("popstate", restore);
   restore();
+  window.addEventListener("pageshow", () => {
+    // Fragment restoration can move focus out of the restored dialog on reload.
+    if (viewer.open && !viewer.contains(document.activeElement)) {
+      closeButton.focus({ preventScroll: true });
+    }
+  });
   viewer.addEventListener("close", () => opener?.focus({ preventScroll: true }));
 })();
