@@ -12,7 +12,7 @@
 .pick { display: block; }
 .pick-image { position: relative; aspect-ratio: 16/9; overflow: hidden; background: var(--line); }
 .pick-image img { height: 100%; width: 100%; object-fit: cover; }
-.pick-time { position: absolute; right: 8px; bottom: 8px; color: white; background: #162b26e6; font: 11px/1.4 var(--mono); padding: 3px 6px; }
+.pick-time { position: absolute; right: 8px; bottom: 8px; color: white; background: #242723e6; font: 11px/1.4 var(--mono); padding: 3px 6px; }
 .pick-meta { display: flex; align-items: center; gap: 10px; margin: 15px 0 6px; color: var(--muted); font: 12px/1.5 var(--mono), var(--sans); }
 .pick-meta span + span { border-left: 1px solid var(--line); padding-left: 10px; }
 .pick h3 { font: 560 clamp(18px,1.65vw,24px)/1.45 var(--serif); letter-spacing: -.022em; text-wrap: pretty; }
