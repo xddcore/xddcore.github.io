@@ -27,13 +27,14 @@ const photoCaption = document.getElementById("feature-caption");
 const viewSwitch = document.querySelector(".view-switch");
 const views = {
   handheld: { src: "assets/zero-exhibit.webp", alt: "双手握住透明外壳的 Zero Linux Board 掌上电脑，屏幕正在运行横版游戏", caption: "装上屏幕，运行横版游戏。" },
-  case: { src: "assets/zero-hero.webp", alt: "透明外壳的 Zero Linux Board 放在键盘上，壳内的电路板清晰可见", caption: "透明外壳里的核心板。" },
+  case: { src: photo.getAttribute("src"), alt: photo.alt, caption: photoCaption.textContent },
+  study: { src: "assets/zero-enclosure-study.webp", alt: "透明外壳的设计图，侧前方可见叠层、核心板和 USB 接口。", caption: "亚克力外壳设计，侧前视图。" },
   board: { src: "assets/zero-board.webp", alt: "蓝色 Zero Linux Board 核心板与一枚硬币的大小对比", caption: "49 × 49 mm 核心板，与硬币并排。" }
 };
 
 viewSwitch.hidden = false;
 let pendingPhoto;
-let displayedView = "board";
+let displayedView = viewSwitch.querySelector('[aria-pressed="true"]').dataset.view;
 for (const button of viewSwitch.querySelectorAll("button")) {
   button.addEventListener("click", async () => {
     const name = button.dataset.view;
