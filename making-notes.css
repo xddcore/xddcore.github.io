@@ -1,0 +1,51 @@
+.making-note {
+  margin-block: 6px 12px;
+}
+
+.making-note > summary {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  width: fit-content;
+  min-height: 44px;
+  color: var(--accent);
+  cursor: pointer;
+  list-style: none;
+  -webkit-tap-highlight-color: color-mix(in srgb, var(--accent) 12%, transparent);
+  font: 500 14px/1.55 var(--sans);
+}
+
+.making-note > summary::-webkit-details-marker { display: none; }
+.making-note > summary::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  flex: none;
+  border-right: 1.5px solid currentColor;
+  border-bottom: 1.5px solid currentColor;
+  transform: rotate(-45deg);
+}
+.making-note[open] > summary::before { transform: rotate(45deg); }
+
+.making-note-body {
+  max-width: 35em;
+  padding-inline-start: 14px;
+  border-inline-start: 1px solid var(--accent);
+}
+.making-note .making-note-body p {
+  margin: 0;
+  color: var(--ink);
+  font: 400 14px/1.8 var(--sans);
+}
+.making-note code { font: .92em var(--mono); }
+.making-note-body a {
+  display: inline-flex;
+  gap: 6px;
+  align-items: center;
+  min-height: 44px;
+  color: var(--muted);
+  font-size: 13px;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.making-note-body a:hover { color: var(--accent); }

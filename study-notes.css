@@ -1,0 +1,80 @@
+.feature-image img[src$="zero-enclosure-study.webp"] {
+  /* Extend the grey backdrop into the margins while keeping the drawing at its native ratio. */
+  background:
+    linear-gradient(#c4c4c4, #c1c1c1 20%, #d0d0d0 40%, #efefef 60%, #fcfcfc 80%, #fefefe)
+      left / 51% 100% no-repeat,
+    linear-gradient(#9d9d9d, #a0a0a0 20%, #bfbfbf 40%, #d9d9d9 60%, #e0e0e0 80%, #dbdbdb)
+      right / 51% 100% no-repeat;
+}
+.study-marks,
+.study-marks svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.study-outline path {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 1.5px;
+  vector-effect: non-scaling-stroke;
+}
+.study-outline .study-leader {
+  stroke-width: 1px;
+  stroke-dasharray: 3 3;
+}
+.study-tag {
+  fill: var(--accent);
+  transform-box: fill-box;
+  transform-origin: right center;
+}
+.study-tag text {
+  fill: white;
+  font: 600 24px var(--mono);
+  dominant-baseline: central;
+  text-anchor: middle;
+}
+.study-details {
+  flex: 1 0 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  column-gap: 12px;
+  border-block-start: 1px solid var(--line);
+  color: var(--ink);
+}
+.study-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 18px;
+  margin: 0;
+  padding: 6px 0;
+  list-style: none;
+  font-size: 13px;
+}
+.study-legend b {
+  margin-right: .22em;
+  color: var(--accent);
+  font: 600 12px var(--mono);
+}
+#study-toggle {
+  flex: none;
+  min-height: 44px;
+  margin-inline-start: auto;
+  padding: 0 3px;
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  font-size: 12px;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+#study-toggle:hover { color: var(--accent); }
+@container project-plate (max-width: 485px) {
+  .plate-foot:has(.study-details:not([hidden])) { justify-content: stretch; }
+  .study-tag { transform: scale(1.6); }
+}
+@container project-plate (max-width: 340px) {
+  .study-tag { transform: scale(1.85); }
+}

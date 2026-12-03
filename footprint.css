@@ -8,7 +8,6 @@
   gap: 6px 18px;
   padding-top: 12px;
 }
-.field-photo:hover #field-link { color: var(--muted); }
 .field-photo-link:hover #field-link, .field-photo-link:focus-visible #field-link { color: var(--accent); }
 
 .field-photo .footprints {
@@ -40,9 +39,9 @@
   text-decoration: underline;
   text-underline-offset: 4px;
 }
-.footprint-action button:hover { color: var(--ink); }
+.footprint-action button:hover { text-decoration-thickness: 2px; }
 .footprint-action button:disabled { cursor: wait; color: var(--muted); }
-.footprint-status { color: var(--accent); }
+.footprint-action button[hidden] + .footprint-status { color: var(--accent); }
 
 /* Two small impressions appear beside the trail in the photograph. */
 .dune-trail {

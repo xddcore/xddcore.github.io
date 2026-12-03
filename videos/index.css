@@ -16,11 +16,11 @@
 .pick-meta { display: flex; align-items: center; gap: 10px; margin: 15px 0 6px; color: var(--muted); font: 12px/1.5 var(--mono), var(--sans); }
 .pick-meta span + span { border-left: 1px solid var(--line); padding-left: 10px; }
 .pick h3 { font: 560 clamp(18px,1.65vw,24px)/1.45 var(--serif); letter-spacing: -.022em; text-wrap: pretty; }
-.pick h3 span { color: var(--accent); font: 14px var(--sans); }
+.pick h3 span { color: var(--muted); font: 14px var(--sans); }
 .pick:hover h3, .video-year a:hover .video-title { text-decoration: underline; text-underline-offset: 4px; }
 .pick-desc { color: var(--muted); font-size: 14px; line-height: 1.8; margin: 6px 0 10px; }
-.pick-context { display: inline-block; padding-block: 5px; margin-top: auto; color: var(--accent); font-size: 13px; text-decoration: underline; text-underline-offset: 4px; }
-.pick-context:hover { color: var(--ink); }
+.pick-context { display: inline-block; padding-block: 5px; margin-top: auto; color: var(--muted); font-size: 13px; text-decoration: underline; text-underline-offset: 4px; }
+.pick-context:hover, .pick-context:focus-visible { color: var(--accent); }
 .film-catalog { padding-block: clamp(35px,4.8vw,65px) clamp(46px,6vw,84px); border-top: 1px solid var(--ink); }
 .film-catalog .section-head { margin-bottom: 22px; }
 .film-catalog h2[tabindex="-1"]:focus { outline: none; }
@@ -29,7 +29,7 @@
 .catalog-topics { display: flex; align-items: center; flex-wrap: wrap; gap: 5px; }
 .catalog-topics button { border: 1px solid var(--line); background: transparent; border-radius: 20px; padding: 6px 11px; font-size: 13px; min-height: 34px; }
 .catalog-topics button:hover { border-color: var(--ink); }
-.catalog-topics button[aria-pressed="true"] { color: var(--paper); background: var(--ink); border-color: var(--ink); }
+.catalog-topics button[aria-pressed="true"] { color: var(--paper); background: var(--accent); border-color: var(--accent); }
 .catalog-search { position: relative; display: flex; align-items: center; width: min(250px,100%); }
 .catalog-search::before { content: ""; position: absolute; width: 10px; height: 10px; border: 1.5px solid #687066; border-radius: 50%; left: 11px; pointer-events: none; }
 .catalog-search::after { content: ""; position: absolute; width: 6px; height: 1.5px; background: #687066; left: 19px; top: calc(50% + 5px); transform: rotate(45deg); pointer-events: none; }

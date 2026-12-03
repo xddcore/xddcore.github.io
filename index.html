@@ -52,12 +52,13 @@
   <link rel="icon" href="assets/favicon.png" type="image/png">
   <link rel="preload" href="assets/folio-zh-display.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/instrument-serif-italic.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="style.css?v=20261203.13">
-  <link rel="stylesheet" href="jobs-quotes.css?v=4">
-  <link rel="stylesheet" href="footprint.css?v=1">
-  <script type="module" src="jobs-quotes.js?v=4"></script>
+  <link rel="stylesheet" href="style.css?v=20261203.14">
+  <link rel="stylesheet" href="making-notes.css?v=1">
+  <link rel="stylesheet" href="footprint.css?v=2">
+  <link rel="stylesheet" href="study-notes.css?v=1">
+  <script src="making-notes.js?v=1" defer></script>
   <script src="navigation.js?v=20261203.8" defer></script>
-  <script src="site.js?v=20261203.10" defer></script>
+  <script src="site.js?v=20261203.11" defer></script>
   <script src="footprint.js?v=1" data-api="https://xddcore-visitor-counter.xddcore.workers.dev" defer></script>
 </head>
 <body id="top" class="profile">
@@ -98,13 +99,6 @@
           <h1 id="name" aria-labelledby="name-zh name-en"><span id="name-zh">董程森</span></h1>
           <div class="portrait-signature">
             <span id="name-en" lang="en">Chengsen Dong</span>
-            <button type="button" id="portrait-quote-toggle" aria-label="读一句乔布斯语录" aria-controls="portrait-quote" aria-expanded="false" hidden>”</button>
-          </div>
-          <div class="portrait-annotation" aria-live="polite" aria-atomic="true">
-            <div id="portrait-quote" hidden>
-              <p class="portrait-quote-text"></p>
-              <p class="portrait-quote-source"><i lang="en">Steve Jobs</i><span class="portrait-quote-year"></span></p>
-            </div>
           </div>
         </header>
         <div class="portrait-intro">
@@ -132,7 +126,26 @@
         </div>
         <article class="exhibit">
           <figure class="project-plate">
-            <div class="feature-image"><img id="feature-photo" src="assets/zero-studio.webp" alt="四颗黑色螺丝固定着透明亚克力外壳，透过开槽可以看到 Zero Linux Board 的电路和丝印。" width="1536" height="960" loading="lazy"></div>
+            <div class="feature-image">
+              <img id="feature-photo" src="assets/zero-studio.webp" alt="四颗黑色螺丝固定着透明亚克力外壳，透过开槽可以看到 Zero Linux Board 的电路和丝印。" width="1536" height="960" loading="lazy">
+              <div id="study-marks" class="study-marks" aria-hidden="true" hidden>
+                <svg viewBox="0 0 850 718" focusable="false">
+                  <g class="study-outline">
+                    <path d="M664 395h-15v13 M649 442v13h15 M694 455h13v-13 M707 408v-13h-13"/>
+                    <path d="M397 470h-14v12 M383 498v12h14 M459 510h14v-12 M473 482v-12h-14"/>
+                    <path class="study-leader" d="M707 420l25-44h35 M425 510l-40 96h-87"/>
+                  </g>
+                  <g class="study-tag">
+                    <rect x="765" y="358" width="51" height="36"/>
+                    <text x="790.5" y="376">/1</text>
+                  </g>
+                  <g class="study-tag">
+                    <rect x="247" y="588" width="51" height="36"/>
+                    <text x="272.5" y="606">/2</text>
+                  </g>
+                </svg>
+              </div>
+            </div>
             <figcaption class="plate-foot">
               <span id="feature-caption" role="status">透明亚克力外壳里的 Zero Linux Board 核心板。</span>
               <div class="view-switch" role="group" aria-label="切换项目照片" hidden>
@@ -140,6 +153,13 @@
                 <button type="button" data-view="study" aria-pressed="false">结构图</button>
                 <button type="button" data-view="board" aria-pressed="false">电路板</button>
                 <button type="button" data-view="handheld" aria-pressed="false">整机</button>
+              </div>
+              <div id="study-details" class="study-details" hidden>
+                <ul id="study-legend" class="study-legend" aria-label="结构图标注">
+                  <li><b>/1</b> 亚克力外壳叠层</li>
+                  <li><b>/2</b> 前侧 USB 接口</li>
+                </ul>
+                <button type="button" id="study-toggle" aria-expanded="true" aria-controls="study-marks study-legend">隐藏标注</button>
               </div>
             </figcaption>
           </figure>
@@ -161,6 +181,13 @@
               <p class="project-desc">本科毕设时，我用高层次综合把 C/C++ 算子做成可按 FPGA 资源裁剪的加速器，在 Zynq-7020 上验证了手写数字识别。</p>
             </a>
             <div class="source-links"><a href="#opennna-paper">读研究论文 <span aria-hidden="true">↓</span></a><a href="https://www.bilibili.com/video/BV1hU4y1F7qV/">看识别演示 <span aria-hidden="true">↗</span></a></div>
+            <details class="making-note">
+              <summary>用同一套权重对答案</summary>
+              <div class="making-note-body">
+                <p>我先用 Python 写了一版 MobileNet V1，拿 TensorFlow 的输出核对计算结果。后来给计算单元做硬件仿真，也沿用了这个办法。</p>
+                <a href="https://github.com/xddcore/OpenNNA#main-checkpoint-list">看毕设时的核对清单 <span aria-hidden="true">↗</span></a>
+              </div>
+            </details>
           </article>
           <article><a class="project" href="https://github.com/xddcore/OpenNNA2.0">
             <div class="project-image"><img src="assets/opennna.webp" alt="OpenNNA 2.0 的 MNIST 示例输入，28 × 28 个像素组成的手写数字 5" width="1000" height="600" loading="lazy"></div>
@@ -201,6 +228,13 @@
         </header>
         <div class="story-text">
           <p>2015 年读初二，我买了一块 51 单片机，照着书摸索。初三暑假想用手机控制五路灯带，于是自己画板、写固件，再用 App Inventor 做了个安卓控制端。</p>
+          <details class="making-note">
+            <summary>写给第一路灯带的蓝光指令</summary>
+            <div class="making-note-body">
+              <p>我在固件里给 <code>0x07</code> 留了一个分支。手机通过蓝牙发来这个字节，单片机就逐颗把这一路的灯珠调成蓝色。</p>
+              <a href="https://github.com/xddcore/WS2812B_Bluetooth_Controller/blob/main/code/main.c#L265">翻看初三写的代码 <span aria-hidden="true">↗</span></a>
+            </div>
+          </details>
           <p>2017 年，我和安宁中学「南极城」队的同学做了温差发电机和物联网环境监测设备，获得首届全国中小学生创·造大赛团队一等奖。到了高二，我又做了一台便携环境检测仪，在手机上就能查看读数。</p>
           <div class="source-links"><a href="https://www.kunming.cn/news/c/2019-03-01/12590685.shtml">团队作品报道 <span aria-hidden="true">↗</span></a><a href="https://www.kunming.cn/zhuanti/c/2019-06-24/12670087.shtml">参赛队员记录 <span aria-hidden="true">↗</span></a></div>
           <p>后来，我在云南办起松果社区，和刚入门的同学聊电子制作。2024 年，我在《码客人生》的采访里聊到了乔布斯对我的影响，也用「松果俊」这个名字写下从单片机走到边缘计算的经历。</p>
@@ -314,12 +348,7 @@
   </main>
   <footer class="container footer">
     <span class="signature" lang="en">Chengsen Dong</span>
-    <button type="button" id="jobs-toggle" aria-pressed="true" hidden>悬停动效</button>
     <a href="#top">回到顶部 <span aria-hidden="true">↑</span></a>
   </footer>
-  <div id="jobs-note" aria-hidden="true">
-    <span class="jobs-note-quote"></span>
-    <span class="jobs-note-byline"><i class="jobs-note-author" lang="en">Steve Jobs</i><span class="jobs-note-year"></span></span>
-  </div>
 </body>
 </html>

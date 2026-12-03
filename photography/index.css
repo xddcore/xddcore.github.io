@@ -13,7 +13,6 @@
   letter-spacing: .055em;
   color: var(--muted);
 }
-.folio-credit span { color: var(--accent); }
 .folio-title h1 {
   margin: .15em 0 0 -.035em;
   font: 500 clamp(78px, 7.7vw, 120px)/1.04 var(--serif);

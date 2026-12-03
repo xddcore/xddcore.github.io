@@ -22,9 +22,13 @@ for (const button of filters.querySelectorAll("button")) {
   });
 }
 
-const photo = document.getElementById("feature-photo");
+let photo = document.getElementById("feature-photo");
 const photoCaption = document.getElementById("feature-caption");
 const viewSwitch = document.querySelector(".view-switch");
+const studyDetails = document.getElementById("study-details");
+const studyMarks = document.getElementById("study-marks");
+const studyLegend = document.getElementById("study-legend");
+const studyToggle = document.getElementById("study-toggle");
 const views = {
   handheld: { src: "assets/zero-exhibit.webp", alt: "双手握住透明外壳的 Zero Linux Board 掌上电脑，屏幕正在运行横版游戏", caption: "装上屏幕，运行横版游戏。" },
   case: { src: photo.getAttribute("src"), alt: photo.alt, caption: photoCaption.textContent },
@@ -35,6 +39,20 @@ const views = {
 viewSwitch.hidden = false;
 let pendingPhoto;
 let displayedView = viewSwitch.querySelector('[aria-pressed="true"]').dataset.view;
+let showStudyMarks = true;
+
+function updateStudyNotes() {
+  studyDetails.hidden = displayedView !== "study";
+  studyMarks.hidden = studyDetails.hidden || !showStudyMarks;
+  studyLegend.hidden = !showStudyMarks;
+  studyToggle.setAttribute("aria-expanded", String(showStudyMarks));
+  studyToggle.textContent = showStudyMarks ? "隐藏标注" : "显示标注";
+}
+studyToggle.addEventListener("click", () => {
+  showStudyMarks = !showStudyMarks;
+  updateStudyNotes();
+});
+
 for (const button of viewSwitch.querySelectorAll("button")) {
   button.addEventListener("click", async () => {
     const name = button.dataset.view;
@@ -46,6 +64,7 @@ for (const button of viewSwitch.querySelectorAll("button")) {
     }
     const nextPhoto = new Image();
     pendingPhoto = nextPhoto;
+    nextPhoto.alt = view.alt;
     nextPhoto.src = view.src;
     try {
       await nextPhoto.decode();
@@ -56,10 +75,14 @@ for (const button of viewSwitch.querySelectorAll("button")) {
       return;
     }
     if (pendingPhoto !== nextPhoto) return;
+    nextPhoto.id = photo.id;
+    nextPhoto.width = nextPhoto.naturalWidth;
+    nextPhoto.height = nextPhoto.naturalHeight;
+    photo.replaceWith(nextPhoto);
+    photo = nextPhoto;
     displayedView = name;
-    photo.src = view.src;
-    photo.alt = view.alt;
     photoCaption.textContent = view.caption;
+    updateStudyNotes();
     for (const choice of viewSwitch.querySelectorAll("button")) {
       choice.setAttribute("aria-pressed", String(choice === button));
     }
