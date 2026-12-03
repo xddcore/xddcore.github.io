@@ -54,9 +54,11 @@
   <link rel="preload" href="assets/instrument-serif-italic.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="style.css?v=20261203.13">
   <link rel="stylesheet" href="jobs-quotes.css?v=4">
+  <link rel="stylesheet" href="footprint.css?v=1">
   <script type="module" src="jobs-quotes.js?v=4"></script>
   <script src="navigation.js?v=20261203.8" defer></script>
   <script src="site.js?v=20261203.10" defer></script>
+  <script src="footprint.js?v=1" data-api="https://xddcore-visitor-counter.xddcore.workers.dev" defer></script>
 </head>
 <body id="top" class="profile">
   <a class="skip-link" href="#main">跳到正文</a>
@@ -275,12 +277,22 @@
           <p>2027 年，我计划去菲律宾潜水，目标深度是 <span class="measure">108 米</span>。</p>
           <div class="source-links"><a href="https://www.bilibili.com/video/BV1TU4y1H7ds/">用 35mm 镜头拍星空 <span aria-hidden="true">↗</span></a></div>
         </div>
-        <a class="field-photo" href="./photography/" aria-labelledby="field-title field-link">
-          <figure>
-            <img src="assets/photography/dunes.webp" srcset="assets/photography/dunes-720.webp 720w, assets/photography/dunes.webp 1440w" sizes="(max-width: 640px) calc(100vw - 38px), (max-width: 900px) 51vw, (max-width: 1418px) 49vw, 692px" width="1440" height="1080" alt="一串脚印穿过沙地，朝着被斜阳照亮的沙脊延伸" loading="lazy" decoding="async">
-            <figcaption><span id="field-title">沙丘上的脚印</span><span id="field-link">翻开摄影选集《沿途》 <span aria-hidden="true">→</span></span></figcaption>
-          </figure>
-        </a>
+        <figure class="field-photo">
+          <a class="field-photo-link" href="./photography/" aria-labelledby="field-title field-link">
+            <span class="dune-image">
+              <img src="assets/photography/dunes.webp" srcset="assets/photography/dunes-720.webp 720w, assets/photography/dunes.webp 1440w" sizes="(max-width: 640px) calc(100vw - 38px), (max-width: 900px) 51vw, (max-width: 1418px) 49vw, 692px" width="1440" height="1080" alt="一串脚印穿过沙地，朝着被斜阳照亮的沙脊延伸" loading="lazy" decoding="async">
+              <span class="dune-trail" data-footprint-trail aria-hidden="true"></span>
+            </span>
+            <span class="dune-title"><span id="field-title">沙丘上的脚印</span><span id="field-link">翻开摄影选集《沿途》 <span aria-hidden="true">→</span></span></span>
+          </a>
+          <figcaption class="footprints" data-footprints hidden>
+            <span class="footprint-totals" data-footprint-totals>正在读取访问数…</span>
+            <span class="footprint-action">
+              <button type="button" data-footprint-button disabled>留下一个脚印</button>
+              <span class="footprint-status" role="status" data-footprint-status></span>
+            </span>
+          </figcaption>
+        </figure>
       </section>
     </div>
     <section class="contact" id="contact" aria-labelledby="contact-heading">

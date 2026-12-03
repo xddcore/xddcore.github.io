@@ -1,0 +1,15 @@
+{
+  "name": "xddcore-visitor-counter",
+  "main": "worker.mjs",
+  "compatibility_date": "2025-11-01",
+  "workers_dev": true,
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "xddcore-visitor-counter-db",
+      "database_id": "ab1d0ecd-968e-49cf-a0dd-9e1506053fda",
+      "migrations_dir": "migrations"
+    }
+  ],
+  "triggers": { "crons": ["0 20 * * *"] }
+}

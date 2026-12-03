@@ -1,0 +1,79 @@
+.field-photo-link, .dune-image { display: block; }
+.dune-image { position: relative; }
+.dune-title {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 6px 18px;
+  padding-top: 12px;
+}
+.field-photo:hover #field-link { color: var(--muted); }
+.field-photo-link:hover #field-link, .field-photo-link:focus-visible #field-link { color: var(--accent); }
+
+.field-photo .footprints {
+  align-items: center;
+  gap: 0 14px;
+  margin-top: 10px;
+  padding-top: 5px;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.6;
+}
+.field-photo .footprints[hidden], .footprint-action button[hidden] { display: none; }
+.footprint-totals { font-variant-numeric: tabular-nums; }
+.footprint-totals:empty, .footprint-status:empty { display: none; }
+.footprint-action {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0 10px;
+  min-height: 44px;
+}
+.footprint-action button {
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.footprint-action button:hover { color: var(--ink); }
+.footprint-action button:disabled { cursor: wait; color: var(--muted); }
+.footprint-status { color: var(--accent); }
+
+/* Two small impressions appear beside the trail in the photograph. */
+.dune-trail {
+  position: absolute;
+  left: 21%;
+  bottom: 9%;
+  width: 10%;
+  aspect-ratio: 1;
+  pointer-events: none;
+  color: #402b1b;
+}
+.dune-trail::before, .dune-trail::after {
+  content: "";
+  position: absolute;
+  width: 19%;
+  height: 38%;
+  background:
+    radial-gradient(ellipse at 50% 28%, currentColor 0 43%, transparent 48%),
+    radial-gradient(ellipse at 45% 81%, currentColor 0 21%, transparent 26%);
+  filter: drop-shadow(1px 1px 1px #d8b282);
+  transform: rotate(42deg);
+  opacity: 0;
+}
+.dune-trail::before { bottom: 0; left: 0; }
+.dune-trail::after { top: 14%; left: 48%; transform: rotate(34deg); }
+.dune-trail.is-marked::before { animation: dune-step 1.7s ease-out; }
+.dune-trail.is-marked::after { animation: dune-step 1.7s .2s ease-out; }
+@keyframes dune-step {
+  0%, 100% { opacity: 0; }
+  15%, 65% { opacity: .85; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .dune-trail { display: none; }
+}
