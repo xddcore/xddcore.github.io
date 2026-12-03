@@ -1,4 +1,4 @@
-import { sources } from "./jobs-sources.js?v=2";
+import { sources } from "./jobs-sources.js?v=3";
 
 const reader = document.querySelector(".jobs-reading");
 const selection = [
