@@ -1,0 +1,38 @@
+.jobs-reading { margin-block: 4px 10px; scroll-margin-top: 5rem; }
+.jobs-reading > summary {
+  width: fit-content;
+  min-height: 44px;
+  padding-block: 11px;
+  color: var(--accent);
+  font: 500 14px/1.55 var(--sans);
+  cursor: pointer;
+}
+.jobs-reading-body {
+  display: flex;
+  align-items: end;
+  flex-wrap: wrap;
+  column-gap: 20px;
+  padding-inline-start: 14px;
+  border-inline-start: 1px solid var(--accent);
+}
+.jobs-reading figure, .jobs-reading blockquote { margin: 0; }
+.jobs-reading blockquote p {
+  margin: 0;
+  color: var(--ink);
+  font: 400 16px/1.7 var(--serif);
+}
+.jobs-reading figcaption a, .jobs-reading button {
+  display: inline-block;
+  min-height: 44px;
+  padding: 11px 0;
+  background: transparent;
+  border: none;
+  color: var(--muted);
+  font: 400 13px/1.6 var(--sans);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  cursor: pointer;
+}
+.jobs-reading button { color: var(--accent); }
+.jobs-reading button[hidden] { display: none; }
+.jobs-reading figcaption a:hover { color: var(--accent); }

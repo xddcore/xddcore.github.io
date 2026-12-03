@@ -53,11 +53,15 @@
   <link rel="preload" href="assets/folio-zh-display.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/instrument-serif-italic.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="style.css?v=20261203.15">
+  <link rel="stylesheet" href="hover-notes.css?v=1">
   <link rel="stylesheet" href="making-notes.css?v=1">
   <link rel="stylesheet" href="footprint.css?v=2">
   <link rel="stylesheet" href="study-notes.css?v=1">
+  <script type="module" src="hover-notes.js?v=1"></script>
   <script src="making-notes.js?v=1" defer></script>
   <script src="navigation.js?v=20261203.8" defer></script>
+  <link rel="stylesheet" href="jobs-reading.css?v=1">
+  <script type="module" src="jobs-reading.js?v=1"></script>
   <script src="site.js?v=20261203.11" defer></script>
   <script src="footprint.js?v=1" data-api="https://xddcore-visitor-counter.xddcore.workers.dev" defer></script>
 </head>
@@ -99,6 +103,13 @@
           <h1 id="name" aria-labelledby="name-zh name-en"><span id="name-zh">董程森</span></h1>
           <div class="portrait-signature">
             <span id="name-en" lang="en">Chengsen Dong</span>
+            <button type="button" id="portrait-note-toggle" aria-label="读一则董程森手记" aria-controls="portrait-note" aria-expanded="false" hidden>”</button>
+          </div>
+          <div class="portrait-annotation" aria-live="polite" aria-atomic="true">
+            <div id="portrait-note" hidden>
+              <p class="portrait-note-text"></p>
+              <p class="portrait-note-source"><i class="portrait-note-author"></i><span class="portrait-note-detail"></span></p>
+            </div>
           </div>
         </header>
         <div class="portrait-intro">
@@ -239,6 +250,16 @@
           <p>2017 年，我和安宁中学「南极城」队的同学做了温差发电机和物联网环境监测设备，获得首届全国中小学生创·造大赛团队一等奖。到了高二，我又做了一台便携环境检测仪，在手机上就能查看读数。</p>
           <div class="source-links"><a href="https://www.kunming.cn/news/c/2019-03-01/12590685.shtml">团队作品报道 <span aria-hidden="true">↗</span></a><a href="https://www.kunming.cn/zhuanti/c/2019-06-24/12670087.shtml">参赛队员记录 <span aria-hidden="true">↗</span></a></div>
           <p>后来，我在云南办起松果社区，和刚入门的同学聊电子制作。2024 年，我在《码客人生》的采访里聊到了乔布斯对我的影响，也用「松果俊」这个名字写下从单片机走到边缘计算的经历。</p>
+          <details class="jobs-reading" id="jobs-reading">
+            <summary>读一则乔布斯摘录</summary>
+            <div class="jobs-reading-body">
+              <figure aria-live="polite" aria-atomic="true">
+                <blockquote><p>我和沃兹造电脑，是因为想要一台，却买不起。</p></blockquote>
+                <figcaption><a href="https://book.stevejobsarchive.com/#launching-apple"><span>1996 · 乔布斯回忆第一台苹果电脑</span> · 原文 <span aria-hidden="true">↗</span></a></figcaption>
+              </figure>
+              <button type="button" hidden>下一则</button>
+            </div>
+          </details>
           <div class="source-links"><a href="https://community.aijishu.com/a/1060000000448167">松果俊的开发者自述 <span aria-hidden="true">↗</span></a></div>
         </div>
       </section>
@@ -353,7 +374,12 @@
   </main>
   <footer class="container footer">
     <span class="signature" lang="en">Chengsen Dong</span>
+    <button type="button" id="hover-toggle" aria-pressed="true" hidden>悬停动效</button>
     <a href="#top">回到顶部 <span aria-hidden="true">↑</span></a>
   </footer>
+  <div id="hover-note" aria-hidden="true">
+    <span class="hover-note-quote"></span>
+    <span class="hover-note-byline"><i class="hover-note-author"></i><span class="hover-note-detail"></span></span>
+  </div>
 </body>
 </html>
