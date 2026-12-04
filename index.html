@@ -62,8 +62,8 @@
   <script src="navigation.js?v=20261203.9" defer></script>
   <link rel="stylesheet" href="jobs-reading.css?v=1">
   <script type="module" src="jobs-reading.js?v=2"></script>
-  <script src="site.js?v=20261203.11" defer></script>
-  <script src="footprint.js?v=2" data-api="https://xddcore-visitor-counter.xddcore.workers.dev" defer></script>
+  <script src="site.js?v=20261204.1" defer></script>
+  <script src="footprint.js?v=3" data-api="https://xddcore-visitor-counter.xddcore.workers.dev" defer></script>
 </head>
 <body id="top" class="profile">
   <a class="skip-link" href="#main">跳到正文</a>
@@ -138,7 +138,10 @@
         <article class="exhibit">
           <figure class="project-plate">
             <div class="feature-image">
-              <img id="feature-photo" src="assets/zero-studio.webp" alt="四颗黑色螺丝固定着透明亚克力外壳，透过开槽可以看到 Zero Linux Board 的电路和丝印。" width="1536" height="960" loading="lazy">
+              <img id="feature-photo" src="assets/zero-studio.webp"
+                   srcset="assets/zero-studio-480.webp 480w, assets/zero-studio-800.webp 800w, assets/zero-studio-1200.webp 1200w, assets/zero-studio.webp 1536w"
+                   sizes="(max-width: 640px) calc(100vw - 38px), (max-width: 900px) calc(49.44vw - 13.33px), (max-width: 1418px) 52.24vw, 740px"
+                   alt="四颗黑色螺丝固定着透明亚克力外壳，透过开槽可以看到 Zero Linux Board 的电路和丝印。" width="1536" height="960" loading="lazy">
               <div id="study-marks" class="study-marks" aria-hidden="true" hidden>
                 <svg viewBox="0 0 850 718" focusable="false">
                   <g class="study-outline">

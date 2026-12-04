@@ -42,8 +42,16 @@
   const activityAge = sample => Math.max(0, Math.round(performance.now() - sample.tick), Date.now() - sample.wall);
 
   async function requestCounts(endpoint, sample) {
-    const controller = new AbortController();
-    const timeout = setTimeout(() => controller.abort(), 10000);
+    const timeoutMs = 10000;
+    let signal;
+    let timeout;
+    if (typeof globalThis.AbortSignal?.timeout === "function") {
+      signal = AbortSignal.timeout(timeoutMs);
+    } else {
+      const controller = new AbortController();
+      signal = controller.signal;
+      timeout = setTimeout(() => controller.abort(), timeoutMs);
+    }
     try {
       const options = endpoint === "/stats" ? {} : {
         method: "POST",
@@ -55,7 +63,7 @@
         ...options,
         credentials: "omit",
         cache: "no-store",
-        signal: controller.signal,
+        signal,
       });
       if (!response.ok) throw new Error("Request unavailable");
       const snapshot = await response.json();

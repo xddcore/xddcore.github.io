@@ -12,6 +12,8 @@ const pageMark = document.getElementById("page-mark");
 const pageSize = 10;
 let topic;
 let pageNumber;
+let committedQuery;
+let composing = false;
 
 function normalize(value) {
   return value.normalize("NFKC").toLowerCase().trim();
@@ -23,6 +25,8 @@ function restoreCatalog() {
   topic = topicNames.has(requestedTopic) ? requestedTopic : "all";
   pageNumber = Number.parseInt(params.get("page"), 10) || 1;
   queryField.value = params.get("q") || "";
+  committedQuery = queryField.value;
+  composing = false;
   render();
 }
 const searchText = new Map(rows.map(row => [row, normalize([
@@ -34,7 +38,7 @@ const searchText = new Map(rows.map(row => [row, normalize([
 ].join(" "))]));
 
 function render(updateAnchor = false) {
-  const terms = normalize(queryField.value).split(/\s+/).filter(Boolean);
+  const terms = normalize(committedQuery).split(/\s+/).filter(Boolean);
   const matches = rows.filter(row => (topic === "all" || row.dataset.topic === topic)
     && terms.every(term => searchText.get(row).includes(term)));
   const pages = Math.max(1, Math.ceil(matches.length / pageSize));
@@ -48,14 +52,14 @@ function render(updateAnchor = false) {
   }
   for (const button of topicButtons) button.setAttribute("aria-pressed", String(button.dataset.filter === topic));
   status.textContent = matches.length ? "显示 " + (start + 1) + "–" + (start + visible.size) + " 条，共 " + matches.length + " 条" : "没有匹配的投稿";
-  reset.hidden = topic === "all" && !queryField.value;
+  reset.hidden = topic === "all" && !committedQuery;
   pager.hidden = pages === 1;
   previous.disabled = pageNumber === 1;
   next.disabled = pageNumber === pages;
   pageMark.textContent = pageNumber + " / " + pages;
   const current = new URL(location.href);
   if (updateAnchor) current.hash = "catalog";
-  for (const [key, value] of [["topic", topic === "all" ? "" : topic], ["q", queryField.value.trim()], ["page", pageNumber === 1 ? "" : String(pageNumber)]]) {
+  for (const [key, value] of [["topic", topic === "all" ? "" : topic], ["q", committedQuery.trim()], ["page", pageNumber === 1 ? "" : String(pageNumber)]]) {
     if (value) current.searchParams.set(key, value);
     else current.searchParams.delete(key);
   }
@@ -72,9 +76,19 @@ for (const button of topicButtons) {
     render(true);
   });
 }
-queryField.addEventListener("input", () => {
+function applyQuery() {
+  if (queryField.value === committedQuery) return;
+  committedQuery = queryField.value;
   pageNumber = 1;
   render(true);
+}
+queryField.addEventListener("compositionstart", () => { composing = true; });
+queryField.addEventListener("compositionend", () => {
+  composing = false;
+  applyQuery();
+});
+queryField.addEventListener("input", event => {
+  if (!composing && !event.isComposing) applyQuery();
 });
 function changePage(step) {
   pageNumber += step;
@@ -87,7 +101,9 @@ previous.addEventListener("click", () => changePage(-1));
 next.addEventListener("click", () => changePage(1));
 reset.addEventListener("click", () => {
   topic = "all";
+  committedQuery = "";
   queryField.value = "";
+  composing = false;
   pageNumber = 1;
   render(true);
   topicButtons[0].focus({preventScroll: true});
