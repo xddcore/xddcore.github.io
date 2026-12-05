@@ -1,15 +1,20 @@
 (async () => {
-  const config = document.currentScript.dataset.api.trim();
+  const script = document.currentScript;
+  const config = script.dataset.api.trim();
   const local = ["localhost", "127.0.0.1", "[::1]"].includes(location.hostname);
   if (!config && !local) return;
-  let api;
-  try {
-    api = new URL(config || "/api", location.origin);
-    if (api.protocol !== "https:" && !(local && api.protocol === "http:")) return;
-    if (config && !config.startsWith("/") && !config.startsWith("https://") && !local) return;
-  } catch {
-    return;
+  const origins = [];
+  for (const base of [config || "/api", script.dataset.fallbackApi]) {
+    if (!base) continue;
+    try {
+      const url = new URL(base, location.origin);
+      if (url.protocol !== "https:" && !(local && url.protocol === "http:")) continue;
+      if (!local && !base.startsWith("/") && !base.startsWith("https://")) continue;
+      origins.push(url.href.replace(/\/$/, ""));
+    } catch { /* Try the other configured address. */ }
   }
+  if (!origins.length) return;
+  let preferredApi = origins[0];
 
   const panel = document.querySelector("[data-footprints]");
   const totals = panel?.querySelector("[data-footprint-totals]");
@@ -24,6 +29,7 @@
   let mode = "ready";
   let latestVisits = null;
   let latestFootprints = 0;
+  let publishedTotals = "";
   let writeGeneration = 0;
   const pending = [];
   let inFlight;
@@ -41,7 +47,32 @@
 
   const activityAge = sample => Math.max(0, Math.round(performance.now() - sample.tick), Date.now() - sample.wall);
 
-  async function requestCounts(endpoint, sample) {
+  const count = value => Number.isSafeInteger(value) && value >= 0;
+  const shanghaiDay = time => Math.floor((time + 8 * 3600000) / 86400000);
+  const formatTotals = (visits, footprints) =>
+    `本站已被访问 ${visits.toLocaleString("zh-CN")} 次 · ${footprints.toLocaleString("zh-CN")} 枚脚印`;
+
+  async function readPublishedTotals() {
+    try {
+      const url = new URL("counter/snapshot.json", script.src);
+      const response = await fetch(url, { mode: "same-origin", credentials: "omit", cache: "no-cache" });
+      if (!response.ok) return;
+      const { visits, footprints, updatedAt } = await response.json();
+      const time = new Date(updatedAt);
+      if (!count(visits) || !count(footprints) || typeof updatedAt !== "string" || !Number.isFinite(time.getTime())) return;
+      const date = time.toLocaleString("zh-CN", {
+        timeZone: "Asia/Shanghai", year: "numeric", month: "numeric", day: "numeric",
+        hour: "2-digit", minute: "2-digit", hour12: false,
+      });
+      publishedTotals = `${formatTotals(visits, footprints)}（截至 ${date}）`;
+      if (latestVisits === null) {
+        totals.textContent = publishedTotals;
+        if (mode === "retryVisit") setMode("retryVisit");
+      }
+    } catch { /* The live request can still provide the totals. */ }
+  }
+
+  async function requestFrom(api, endpoint, sample) {
     const timeoutMs = 10000;
     let signal;
     let timeout;
@@ -59,7 +90,7 @@
         keepalive: Boolean(sample),
         body: JSON.stringify(sample ? { browserId, activityAgeMs: activityAge(sample) } : { browserId }),
       };
-      const response = await fetch(api.href.replace(/\/$/, "") + endpoint, {
+      const response = await fetch(api + endpoint, {
         ...options,
         credentials: "omit",
         cache: "no-store",
@@ -68,7 +99,6 @@
       if (!response.ok) throw new Error("Request unavailable");
       const snapshot = await response.json();
       const { visits, footprints, ordinal } = snapshot;
-      const count = value => Number.isSafeInteger(value) && value >= 0;
       const validOrdinal = count(ordinal) && ordinal > 0 && ordinal <= footprints;
       if (!count(visits) || !count(footprints) ||
           !(validOrdinal || (endpoint !== "/footprint" && ordinal === null))) {
@@ -80,6 +110,21 @@
     }
   }
 
+  async function requestCounts(endpoint, sample) {
+    const first = preferredApi;
+    const day = shanghaiDay(Date.now());
+    try {
+      return await requestFrom(first, endpoint, sample);
+    } catch (error) {
+      const alternate = origins.find(api => api !== first);
+      // A lost footprint acknowledgement can safely be replayed on the same Shanghai day.
+      if (!alternate || (endpoint === "/footprint" && day !== shanghaiDay(Date.now()))) throw error;
+      const snapshot = await requestFrom(alternate, endpoint, sample);
+      preferredApi = alternate;
+      return snapshot;
+    }
+  }
+
   function setMode(next, ordinal) {
     mode = next;
     if (!panel) return;
@@ -87,11 +132,11 @@
     button.disabled = mode === "saving";
     button.textContent = {
       ready: "留下一个脚印", saving: "正在留下脚印…", saved: "留下一个脚印",
-      retryVisit: "重新加载", retryFootprint: "再试一次",
+      retryVisit: publishedTotals ? "重连实时计数" : "重新加载", retryFootprint: "再试一次",
     }[mode];
     status.textContent = {
       ready: "", saving: "", saved: `你留下了第 ${ordinal} 枚脚印`,
-      retryVisit: "暂时无法读取访问数。", retryFootprint: "脚印尚未确认。",
+      retryVisit: publishedTotals ? "" : "暂时无法读取访问数。", retryFootprint: "脚印尚未确认。",
     }[mode];
   }
 
@@ -101,14 +146,12 @@
     latestVisits = Math.max(latestVisits ?? 0, visits);
     latestFootprints = Math.max(latestFootprints, footprints);
     if (panel) {
-      totals.textContent = `本站已被访问 ${latestVisits.toLocaleString("zh-CN")} 次 · ${latestFootprints.toLocaleString("zh-CN")} 枚脚印`;
+      totals.textContent = formatTotals(latestVisits, latestFootprints);
     }
     if (!updateReceipt) return;
     if (ordinal !== null) setMode("saved", ordinal);
     else if (mode !== "retryFootprint") setMode("ready");
   }
-
-  const shanghaiDay = time => Math.floor((time + 8 * 3600000) / 86400000);
 
   async function flush() {
     if (inFlight || !pending.length) return;
@@ -133,7 +176,7 @@
     } catch {
       failedActivity = sample;
       if (panel && generation === writeGeneration && latestVisits === null) {
-        totals.textContent = "";
+        totals.textContent = publishedTotals;
         setMode("retryVisit");
       }
     } finally {
@@ -169,6 +212,10 @@
     flushOnHide();
   }
 
+  if (panel) {
+    panel.hidden = false;
+    readPublishedTotals();
+  }
   try {
     // Serialize first use when two tabs open at once.
     browserId = navigator.locks
@@ -183,11 +230,10 @@
         showSnapshot(await requestCounts("/stats"), false);
         status.textContent = "允许浏览器保存站点数据后，可留下脚印。";
       } catch {
-        totals.textContent = "";
+        totals.textContent = publishedTotals;
         setMode("retryVisit");
       }
     }
-    panel.hidden = false;
     button.addEventListener("click", readTotals);
     await readTotals();
     return;
@@ -218,7 +264,6 @@
     }
   });
 
-  if (panel) panel.hidden = false;
   // Only observed activity is sent, including the last input in each batch.
   const active = () => visit();
   for (const event of ["pointerdown", "keydown", "scroll", "focus"]) {

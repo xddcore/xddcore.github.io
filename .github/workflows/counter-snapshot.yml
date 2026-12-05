@@ -1,0 +1,56 @@
+name: Refresh visitor counter snapshot
+
+on:
+  schedule:
+    - cron: '17 * * * *'
+  workflow_dispatch:
+
+concurrency:
+  group: visitor-counter-snapshot
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+      pages: write
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          ref: main
+          persist-credentials: false
+      - name: Read public counter totals
+        run: node counter/sync-snapshot.mjs
+      - name: Update the snapshot when totals change
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if git diff --quiet -- counter/snapshot.json; then exit 0; fi
+          # A concurrent edit of the snapshot causes a conflict instead of being overwritten.
+          gh api -X PUT "repos/$GITHUB_REPOSITORY/contents/counter/snapshot.json" \
+            -f branch=main -f sha="$(git rev-parse HEAD:counter/snapshot.json)" \
+            -f message='Refresh visitor counter snapshot' \
+            -f content="$(base64 -w0 counter/snapshot.json)" --silent
+      - name: Publish and verify the Pages snapshot
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          snapshot_url='https://xddcore.github.io/counter/snapshot.json'
+          published() {
+            curl --fail --silent --show-error --max-time 6 \
+              "$snapshot_url?sync=$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT-$1" \
+              -o "$RUNNER_TEMP/published-counter.json" &&
+              cmp -s counter/snapshot.json "$RUNNER_TEMP/published-counter.json"
+          }
+          if published initial; then exit 0; fi
+          # Commits created by GITHUB_TOKEN do not trigger branch-based Pages builds.
+          gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds" --silent
+          for attempt in {1..24}; do
+            sleep 10
+            if published "$attempt"; then exit 0; fi
+          done
+          echo "::error::GitHub Pages has not served the expected counter snapshot"
+          exit 1
